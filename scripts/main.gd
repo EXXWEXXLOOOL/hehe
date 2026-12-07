@@ -204,7 +204,9 @@ func _show_auction() -> void:
 	var separator := HSeparator.new()
 	info.add_child(separator)
 	info.add_child(_label("НАЧАЛЬНАЯ СТАВКА     " + _money(1000000), 12, MUTED))
-	info.add_child(_label("МИНИМАЛЬНЫЙ ШАГ      " + _money(bid_step), 12, MUTED))
+	var step_label := _label("МИНИМАЛЬНЫЙ ШАГ      " + _money(bid_step), 12, MUTED)
+	step_label.name = "StepLabel"
+	info.add_child(step_label)
 	info.add_child(_label("УЧАСТНИКИ             5 ДИЛЕРОВ", 12, MUTED))
 	var controls := HBoxContainer.new()
 	info.add_child(controls)
@@ -300,8 +302,9 @@ func _player_bid() -> void:
 		return
 	var amount := current_bid + bid_step
 	if balance < amount:
-		status_label.text = "Недостаточно средств"
-		status_label.add_theme_color_override("font_color", RED)
+		if is_instance_valid(status_label):
+			status_label.text = "Недостаточно средств"
+			status_label.add_theme_color_override("font_color", RED)
 		return
 	current_bid = amount
 	player_is_leading = true
@@ -316,6 +319,9 @@ func _player_bid() -> void:
 
 func _change_step(direction: int) -> void:
 	bid_step = maxi(50000, bid_step + direction * 50000)
+	var step_node = main_column.find_child("StepLabel", true, false)
+	if is_instance_valid(step_node):
+		step_node.text = "МИНИМАЛЬНЫЙ ШАГ      " + _money(bid_step)
 	_refresh_labels()
 
 func _finish_auction() -> void:
@@ -361,6 +367,8 @@ func _refresh_labels() -> void:
 		timer_label.text = "00:%02d" % maxi(0, int(time_left))
 	if is_instance_valid(bid_button) and auction_active:
 		bid_button.text = "СДЕЛАТЬ СТАВКУ  ·  " + _money(current_bid + bid_step)
+	if is_instance_valid(status_label):
+		status_label.text = "Лидируете вы" if player_is_leading else ("Лидирует: " + active_bot if active_bot != "" else "Ожидание ставок")
 
 func _update_log() -> void:
 	if not is_instance_valid(log_label):
@@ -452,6 +460,7 @@ func _show_garage() -> void:
 	stock_box.add_child(buy_parts)
 
 func _show_catalog() -> void:
+	current_tab = "catalog"
 	_clear_main()
 	main_column.add_child(_label("КАТАЛОГ АВТОМОБИЛЕЙ", 22, TEXT))
 	main_column.add_child(_label(str(cars.size()) + " моделей настоящих автомобильных марок", 13, MUTED))
@@ -463,9 +472,9 @@ func _show_catalog() -> void:
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
 	for car in cars:
+		var row_panel := _panel(list)
 		var row := HBoxContainer.new()
-		row.add_theme_stylebox_override("panel", _style(PANEL, Color("#29343b"), 1, 6))
-		list.add_child(row)
+		row_panel.add_child(row)
 		row.add_child(_label("%03d" % int(car.id), 12, MUTED))
 		var spacer := Control.new()
 		spacer.custom_minimum_size.x = 14
