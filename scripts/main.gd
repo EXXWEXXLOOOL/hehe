@@ -12,6 +12,7 @@ var auction_time: float = 30.0
 var time_left: float = 30.0
 var auction_active := false
 var auction_finished := false
+var player_is_leading := false
 var garage: Array = []
 var current_car: Dictionary = {}
 var bot_names := ["Алексей", "Марк", "Виктор", "Денис", "Игорь"]
@@ -230,6 +231,7 @@ func _new_auction() -> void:
 	time_left = auction_time
 	auction_active = true
 	auction_finished = false
+	player_is_leading = false
 	active_bot = ""
 	event_log.clear()
 	event_log.append("Торги открыты. Начальная ставка — " + _money(current_bid))
@@ -264,6 +266,7 @@ func _bot_turn() -> void:
 	if next_bid > estimated_limit:
 		return
 	current_bid = next_bid
+	player_is_leading = false
 	active_bot = bot_names[index]
 	event_log.append(active_bot + " повысил ставку до " + _money(current_bid))
 	_update_log()
@@ -278,6 +281,8 @@ func _player_bid() -> void:
 		status_label.add_theme_color_override("font_color", RED)
 		return
 	current_bid = amount
+	player_is_leading = true
+	active_bot = "Вы"
 	time_left = minf(time_left + 4.0, 30.0)
 	event_log.append("Ваша ставка — " + _money(current_bid))
 	status_label.text = "Ваша ставка принята"
@@ -292,7 +297,7 @@ func _change_step(direction: int) -> void:
 func _finish_auction() -> void:
 	auction_active = false
 	timer.stop()
-	if balance >= current_bid and randf() > 0.25:
+	if player_is_leading and balance >= current_bid:
 		balance -= current_bid
 		var found: Dictionary = cars[randi_range(0, cars.size() - 1)]
 		current_car = found.duplicate()
