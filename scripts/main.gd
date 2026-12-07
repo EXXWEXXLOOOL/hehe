@@ -11,6 +11,7 @@ var current_tab := "auction"
 var market_stock: Array = []
 var market_tick: Timer
 var parts := {"engine": 0, "body": 0, "suspension": 0, "electronics": 0}
+var nav_buttons: Array[Button] = []
 var catalog_photo_limit: int = 24
 
 var cars: Array = []
@@ -71,6 +72,7 @@ func _load_cars() -> void:
 			cars = parsed
 
 func _build_interface() -> void:
+	nav_buttons.clear()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 0)
@@ -134,6 +136,14 @@ func _add_nav_button(parent: HBoxContainer, caption: String, selected: bool, act
 	button.add_theme_stylebox_override("hover", _style(PANEL_ALT, Color.TRANSPARENT, 0, 6))
 	button.pressed.connect(action)
 	parent.add_child(button)
+	nav_buttons.append(button)
+
+
+func _set_active_tab(caption: String) -> void:
+	for button in nav_buttons:
+		var selected := button.text == caption
+		button.add_theme_color_override("font_color", ACCENT if selected else MUTED)
+		button.add_theme_stylebox_override("normal", _style(PANEL_ALT if selected else Color.TRANSPARENT, Color.TRANSPARENT, 0, 6))
 
 func _style(color: Color, border: Color, border_width: int, radius: int) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
@@ -166,6 +176,7 @@ func _clear_main() -> void:
 
 func _show_auction() -> void:
 	current_tab = "auction"
+	_set_active_tab("АУКЦИОН")
 	_clear_main()
 	var title := _label("АУКЦИОН  /  ТЕКУЩИЙ ЛОТ", 12, MUTED)
 	main_column.add_child(title)
@@ -408,6 +419,7 @@ func _request_car_photo(car: Dictionary, target: TextureRect) -> void:
 
 func _show_garage() -> void:
 	current_tab = "garage"
+	_set_active_tab("ГАРАЖ")
 	_clear_main()
 	main_column.add_child(_label("МОЙ ГАРАЖ", 22, TEXT))
 	main_column.add_child(_label("Ремонт, обслуживание и продажа автомобилей", 13, MUTED))
@@ -461,6 +473,7 @@ func _show_garage() -> void:
 
 func _show_catalog() -> void:
 	current_tab = "catalog"
+	_set_active_tab("КАТАЛОГ  ·  250+")
 	_clear_main()
 	main_column.add_child(_label("КАТАЛОГ АВТОМОБИЛЕЙ", 22, TEXT))
 	main_column.add_child(_label(str(cars.size()) + " моделей настоящих автомобильных марок", 13, MUTED))
@@ -503,6 +516,7 @@ func _load_more_catalog_photos() -> void:
 	_show_catalog()
 
 func _show_photo_credits() -> void:
+	_set_active_tab("ИСТОЧНИКИ ФОТО")
 	_clear_main()
 	main_column.add_child(_label("ИСТОЧНИКИ ИЗОБРАЖЕНИЙ", 22, TEXT))
 	main_column.add_child(_label("Авторство и лицензии фотографий, загруженных из Wikimedia Commons", 13, MUTED))
@@ -565,6 +579,7 @@ func _update_market_prices() -> void:
 
 func _show_market() -> void:
 	current_tab = "market"
+	_set_active_tab("АВТОРЫНОК")
 	_clear_main()
 	main_column.add_child(_label("АВТОРЫНОК", 22, TEXT))
 	main_column.add_child(_label("Котировки обновляются каждую минуту. Покупайте у дилеров и ищите недооценённые автомобили.", 13, MUTED))
