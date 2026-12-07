@@ -64,7 +64,7 @@ func _on_metadata_completed(result: int, response_code: int, _headers: PackedStr
 	var author := str(parsed.get("author", ""))
 	var attribution := str(parsed.get("attribution", ""))
 	var image_url := str(parsed.get("image_url", ""))
-	if image_url.is_empty() or image_url.begins_with("http://localhost"):
+	if image_url.is_empty() or image_url.begins_with("http://localhost") or image_url.begins_with("https://localhost"):
 		var make := str(_current.get("make", "")).uri_encode()
 		var model := str(_current.get("model", "")).uri_encode()
 		image_url = "https://carapi.trustcar.info/getImage?make=" + make + "&model=" + model
