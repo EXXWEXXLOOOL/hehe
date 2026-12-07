@@ -106,6 +106,7 @@ func _build_interface() -> void:
 	_add_nav_button(nav, "АУКЦИОН", true, _show_auction)
 	_add_nav_button(nav, "ГАРАЖ", false, _show_garage)
 	_add_nav_button(nav, "КАТАЛОГ  ·  250+", false, _show_catalog)
+	_add_nav_button(nav, "ИСТОЧНИКИ ФОТО", false, _show_photo_credits)
 
 	main_column = VBoxContainer.new()
 	main_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -392,6 +393,7 @@ func _show_catalog() -> void:
 	_clear_main()
 	main_column.add_child(_label("КАТАЛОГ АВТОМОБИЛЕЙ", 22, TEXT))
 	main_column.add_child(_label(str(cars.size()) + " моделей настоящих автомобильных марок", 13, MUTED))
+	main_column.add_child(_label("Фотографии загружаются из Wikimedia Commons по мере просмотра каталога. Автор и лицензия сохраняются локально.", 11, MUTED))
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	main_column.add_child(scroll)
@@ -419,3 +421,39 @@ func _show_catalog() -> void:
 		row.add_child(fill)
 		row.add_child(_label(str(car.rarity), 12, ACCENT))
 		row.add_child(_label(_money(int(car.estimated_value)), 13, GREEN))
+
+func _show_photo_credits() -> void:
+	_clear_main()
+	main_column.add_child(_label("ИСТОЧНИКИ ИЗОБРАЖЕНИЙ", 22, TEXT))
+	main_column.add_child(_label("Авторство и лицензии фотографий, загруженных из Wikimedia Commons", 13, MUTED))
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	main_column.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	var directory := DirAccess.open("user://car_photos/")
+	if directory == null:
+		list.add_child(_label("Фотографии ещё не загружались. Откройте каталог автомобилей, чтобы получить доступные изображения.", 14, MUTED))
+		return
+	var count := 0
+	directory.list_dir_begin()
+	var filename := directory.get_next()
+	while filename != "":
+		if filename.ends_with(".json"):
+			var file := FileAccess.open("user://car_photos/" + filename, FileAccess.READ)
+			if file:
+				var entry = JSON.parse_string(file.get_as_text())
+				if entry is Dictionary:
+					var card := _panel(list)
+					var details := VBoxContainer.new()
+					card.add_child(details)
+					details.add_child(_label(str(entry.get("make", "")) + " " + str(entry.get("model", "")), 15, TEXT))
+					details.add_child(_label("Автор: " + str(entry.get("author", "не указан")), 12, MUTED))
+					details.add_child(_label("Лицензия: " + str(entry.get("license", "не указана")), 12, ACCENT))
+					details.add_child(_label(str(entry.get("attribution", "")), 11, MUTED))
+					count += 1
+		filename = directory.get_next()
+	directory.list_dir_end()
+	if count == 0:
+		list.add_child(_label("Пока нет загруженных фотографий с подтверждёнными метаданными лицензии.", 14, MUTED))
