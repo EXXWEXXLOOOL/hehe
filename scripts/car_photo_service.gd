@@ -28,7 +28,7 @@ func request_photo(car: Dictionary) -> void:
 	if car_id < 0:
 		return
 	var cached := _load_cached(car_id)
-	if cached != null:
+	if not cached.is_empty():
 		photo_ready.emit(car_id, cached[0], cached[1], cached[2])
 		return
 	for queued in _queue:
