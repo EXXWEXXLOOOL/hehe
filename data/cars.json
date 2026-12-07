@@ -5,7 +5,9 @@
     "model": "M3 E30",
     "rarity": "Легендарный",
     "estimated_value": 850000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=BMW&model=M3%20E30&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 2,
@@ -13,7 +15,9 @@
     "model": "M3 E46",
     "rarity": "Обычный",
     "estimated_value": 860000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=BMW&model=M3%20E46&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 3,
@@ -21,7 +25,9 @@
     "model": "M3 E92",
     "rarity": "Обычный",
     "estimated_value": 870000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=BMW&model=M3%20E92&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 4,
@@ -29,7 +35,9 @@
     "model": "M3 F80",
     "rarity": "Необычный",
     "estimated_value": 870000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=BMW&model=M3%20F80&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 5,
@@ -37,7 +45,9 @@
     "model": "M3 G80",
     "rarity": "Обычный",
     "estimated_value": 880000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=BMW&model=M3%20G80&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 6,
@@ -45,7 +55,9 @@
     "model": "M4 F82",
     "rarity": "Обычный",
     "estimated_value": 890000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=BMW&model=M4%20F82&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 7,
@@ -53,7 +65,9 @@
     "model": "M5 E39",
     "rarity": "Необычный",
     "estimated_value": 900000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=BMW&model=M5%20E39&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 8,
@@ -61,7 +75,9 @@
     "model": "M5 F90",
     "rarity": "Обычный",
     "estimated_value": 910000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=BMW&model=M5%20F90&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 9,
@@ -69,7 +85,9 @@
     "model": "M5 CS",
     "rarity": "Обычный",
     "estimated_value": 910000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=BMW&model=M5%20CS&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 10,
@@ -77,7 +95,9 @@
     "model": "i8",
     "rarity": "Редкий",
     "estimated_value": 920000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=BMW&model=i8&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 11,
@@ -85,7 +105,9 @@
     "model": "190E 2.5-16",
     "rarity": "Обычный",
     "estimated_value": 930000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mercedes-Benz&model=190E%202.5-16&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 12,
@@ -93,7 +115,9 @@
     "model": "C 63 AMG W204",
     "rarity": "Обычный",
     "estimated_value": 940000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mercedes-Benz&model=C%2063%20AMG%20W204&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 13,
@@ -101,7 +125,9 @@
     "model": "C 63 S W205",
     "rarity": "Необычный",
     "estimated_value": 950000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mercedes-Benz&model=C%2063%20S%20W205&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 14,
@@ -109,7 +135,9 @@
     "model": "E 55 AMG",
     "rarity": "Обычный",
     "estimated_value": 950000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mercedes-Benz&model=E%2055%20AMG&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 15,
@@ -117,7 +145,9 @@
     "model": "E 63 S W213",
     "rarity": "Обычный",
     "estimated_value": 960000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mercedes-Benz&model=E%2063%20S%20W213&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 16,
@@ -125,7 +155,9 @@
     "model": "S 600 W140",
     "rarity": "Необычный",
     "estimated_value": 970000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mercedes-Benz&model=S%20600%20W140&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 17,
@@ -133,7 +165,9 @@
     "model": "S 63 AMG",
     "rarity": "Обычный",
     "estimated_value": 980000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mercedes-Benz&model=S%2063%20AMG&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 18,
@@ -141,7 +175,9 @@
     "model": "AMG GT",
     "rarity": "Обычный",
     "estimated_value": 980000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mercedes-Benz&model=AMG%20GT&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 19,
@@ -149,7 +185,9 @@
     "model": "AMG GT R",
     "rarity": "Редкий",
     "estimated_value": 990000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mercedes-Benz&model=AMG%20GT%20R&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 20,
@@ -157,7 +195,9 @@
     "model": "G 63 AMG",
     "rarity": "Обычный",
     "estimated_value": 1000000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mercedes-Benz&model=G%2063%20AMG&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 21,
@@ -165,7 +205,9 @@
     "model": "RS2 Avant",
     "rarity": "Обычный",
     "estimated_value": 1010000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Audi&model=RS2%20Avant&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 22,
@@ -173,7 +215,9 @@
     "model": "RS3 Sportback",
     "rarity": "Необычный",
     "estimated_value": 1020000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Audi&model=RS3%20Sportback&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 23,
@@ -181,7 +225,9 @@
     "model": "RS4 B5",
     "rarity": "Обычный",
     "estimated_value": 1020000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Audi&model=RS4%20B5&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 24,
@@ -189,7 +235,9 @@
     "model": "RS4 Avant B9",
     "rarity": "Обычный",
     "estimated_value": 1030000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Audi&model=RS4%20Avant%20B9&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 25,
@@ -197,7 +245,9 @@
     "model": "RS5 Coupe",
     "rarity": "Необычный",
     "estimated_value": 1040000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Audi&model=RS5%20Coupe&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 26,
@@ -205,7 +255,9 @@
     "model": "RS6 Avant C7",
     "rarity": "Обычный",
     "estimated_value": 1050000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Audi&model=RS6%20Avant%20C7&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 27,
@@ -213,7 +265,9 @@
     "model": "RS6 Avant C8",
     "rarity": "Обычный",
     "estimated_value": 1060000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Audi&model=RS6%20Avant%20C8&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 28,
@@ -221,7 +275,9 @@
     "model": "RS7 Sportback",
     "rarity": "Редкий",
     "estimated_value": 1060000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Audi&model=RS7%20Sportback&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 29,
@@ -229,7 +285,9 @@
     "model": "R8 V10",
     "rarity": "Обычный",
     "estimated_value": 1070000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Audi&model=R8%20V10&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 30,
@@ -237,7 +295,9 @@
     "model": "TT RS",
     "rarity": "Легендарный",
     "estimated_value": 1080000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Audi&model=TT%20RS&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 31,
@@ -245,7 +305,9 @@
     "model": "Golf GTI Mk2",
     "rarity": "Необычный",
     "estimated_value": 1090000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volkswagen&model=Golf%20GTI%20Mk2&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 32,
@@ -253,7 +315,9 @@
     "model": "Golf GTI Mk5",
     "rarity": "Обычный",
     "estimated_value": 1100000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volkswagen&model=Golf%20GTI%20Mk5&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 33,
@@ -261,7 +325,9 @@
     "model": "Golf GTI Mk7",
     "rarity": "Обычный",
     "estimated_value": 1100000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volkswagen&model=Golf%20GTI%20Mk7&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 34,
@@ -269,7 +335,9 @@
     "model": "Golf R Mk7",
     "rarity": "Необычный",
     "estimated_value": 1110000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volkswagen&model=Golf%20R%20Mk7&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 35,
@@ -277,7 +345,9 @@
     "model": "Golf R Mk8",
     "rarity": "Обычный",
     "estimated_value": 1120000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volkswagen&model=Golf%20R%20Mk8&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 36,
@@ -285,7 +355,9 @@
     "model": "Scirocco R",
     "rarity": "Обычный",
     "estimated_value": 1130000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volkswagen&model=Scirocco%20R&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 37,
@@ -293,7 +365,9 @@
     "model": "Passat R36",
     "rarity": "Редкий",
     "estimated_value": 1140000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volkswagen&model=Passat%20R36&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 38,
@@ -301,7 +375,9 @@
     "model": "Arteon R",
     "rarity": "Обычный",
     "estimated_value": 1140000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volkswagen&model=Arteon%20R&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 39,
@@ -309,7 +385,9 @@
     "model": "Touareg V10 TDI",
     "rarity": "Обычный",
     "estimated_value": 1150000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volkswagen&model=Touareg%20V10%20TDI&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 40,
@@ -317,7 +395,9 @@
     "model": "Polo GTI",
     "rarity": "Необычный",
     "estimated_value": 1160000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volkswagen&model=Polo%20GTI&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 41,
@@ -325,7 +405,9 @@
     "model": "911 Carrera 3.2",
     "rarity": "Обычный",
     "estimated_value": 1170000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Porsche&model=911%20Carrera%203.2&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 42,
@@ -333,7 +415,9 @@
     "model": "911 Carrera S 991",
     "rarity": "Обычный",
     "estimated_value": 1170000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Porsche&model=911%20Carrera%20S%20991&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 43,
@@ -341,7 +425,9 @@
     "model": "911 GT3 991",
     "rarity": "Необычный",
     "estimated_value": 1180000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Porsche&model=911%20GT3%20991&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 44,
@@ -349,7 +435,9 @@
     "model": "911 GT3 RS 992",
     "rarity": "Обычный",
     "estimated_value": 1190000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Porsche&model=911%20GT3%20RS%20992&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 45,
@@ -357,7 +445,9 @@
     "model": "911 Turbo S 992",
     "rarity": "Обычный",
     "estimated_value": 1200000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Porsche&model=911%20Turbo%20S%20992&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 46,
@@ -365,7 +455,9 @@
     "model": "918 Spyder",
     "rarity": "Редкий",
     "estimated_value": 1210000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Porsche&model=918%20Spyder&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 47,
@@ -373,7 +465,9 @@
     "model": "Carrera GT",
     "rarity": "Обычный",
     "estimated_value": 1210000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Porsche&model=Carrera%20GT&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 48,
@@ -381,7 +475,9 @@
     "model": "Cayman GT4",
     "rarity": "Обычный",
     "estimated_value": 1220000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Porsche&model=Cayman%20GT4&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 49,
@@ -389,7 +485,9 @@
     "model": "Panamera Turbo S",
     "rarity": "Необычный",
     "estimated_value": 1230000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Porsche&model=Panamera%20Turbo%20S&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 50,
@@ -397,7 +495,9 @@
     "model": "Taycan Turbo S",
     "rarity": "Обычный",
     "estimated_value": 1240000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Porsche&model=Taycan%20Turbo%20S&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 51,
@@ -405,7 +505,9 @@
     "model": "F40",
     "rarity": "Обычный",
     "estimated_value": 1250000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ferrari&model=F40&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 52,
@@ -413,7 +515,9 @@
     "model": "F50",
     "rarity": "Необычный",
     "estimated_value": 1250000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ferrari&model=F50&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 53,
@@ -421,7 +525,9 @@
     "model": "Enzo",
     "rarity": "Обычный",
     "estimated_value": 1260000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ferrari&model=Enzo&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 54,
@@ -429,7 +535,9 @@
     "model": "458 Italia",
     "rarity": "Обычный",
     "estimated_value": 1270000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ferrari&model=458%20Italia&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 55,
@@ -437,7 +545,9 @@
     "model": "488 GTB",
     "rarity": "Редкий",
     "estimated_value": 1280000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ferrari&model=488%20GTB&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 56,
@@ -445,7 +555,9 @@
     "model": "F8 Tributo",
     "rarity": "Обычный",
     "estimated_value": 1290000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ferrari&model=F8%20Tributo&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 57,
@@ -453,7 +565,9 @@
     "model": "812 Superfast",
     "rarity": "Обычный",
     "estimated_value": 1290000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ferrari&model=812%20Superfast&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 58,
@@ -461,7 +575,9 @@
     "model": "SF90 Stradale",
     "rarity": "Необычный",
     "estimated_value": 1300000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ferrari&model=SF90%20Stradale&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 59,
@@ -469,7 +585,9 @@
     "model": "Roma",
     "rarity": "Легендарный",
     "estimated_value": 1310000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ferrari&model=Roma&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 60,
@@ -477,7 +595,9 @@
     "model": "LaFerrari",
     "rarity": "Обычный",
     "estimated_value": 1320000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ferrari&model=LaFerrari&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 61,
@@ -485,7 +605,9 @@
     "model": "Gallardo",
     "rarity": "Необычный",
     "estimated_value": 1330000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Lamborghini&model=Gallardo&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 62,
@@ -493,7 +615,9 @@
     "model": "Murcielago",
     "rarity": "Обычный",
     "estimated_value": 1330000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Lamborghini&model=Murcielago&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 63,
@@ -501,7 +625,9 @@
     "model": "Aventador SVJ",
     "rarity": "Обычный",
     "estimated_value": 1340000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Lamborghini&model=Aventador%20SVJ&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 64,
@@ -509,7 +635,9 @@
     "model": "Huracan EVO",
     "rarity": "Редкий",
     "estimated_value": 1350000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Lamborghini&model=Huracan%20EVO&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 65,
@@ -517,7 +645,9 @@
     "model": "Huracan STO",
     "rarity": "Обычный",
     "estimated_value": 1360000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Lamborghini&model=Huracan%20STO&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 66,
@@ -525,7 +655,9 @@
     "model": "Urus",
     "rarity": "Обычный",
     "estimated_value": 1360000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Lamborghini&model=Urus&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 67,
@@ -533,7 +665,9 @@
     "model": "Diablo",
     "rarity": "Необычный",
     "estimated_value": 1370000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Lamborghini&model=Diablo&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 68,
@@ -541,7 +675,9 @@
     "model": "Countach",
     "rarity": "Обычный",
     "estimated_value": 1380000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Lamborghini&model=Countach&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 69,
@@ -549,7 +685,9 @@
     "model": "Revuelto",
     "rarity": "Обычный",
     "estimated_value": 1390000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Lamborghini&model=Revuelto&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 70,
@@ -557,7 +695,9 @@
     "model": "Sian FKP 37",
     "rarity": "Необычный",
     "estimated_value": 1400000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Lamborghini&model=Sian%20FKP%2037&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 71,
@@ -565,7 +705,9 @@
     "model": "Supra A80",
     "rarity": "Обычный",
     "estimated_value": 1400000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Toyota&model=Supra%20A80&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 72,
@@ -573,7 +715,9 @@
     "model": "GR Supra",
     "rarity": "Обычный",
     "estimated_value": 1410000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Toyota&model=GR%20Supra&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 73,
@@ -581,7 +725,9 @@
     "model": "AE86 Sprinter Trueno",
     "rarity": "Редкий",
     "estimated_value": 1420000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Toyota&model=AE86%20Sprinter%20Trueno&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 74,
@@ -589,7 +735,9 @@
     "model": "GR86",
     "rarity": "Обычный",
     "estimated_value": 1430000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Toyota&model=GR86&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 75,
@@ -597,7 +745,9 @@
     "model": "Celica GT-Four",
     "rarity": "Обычный",
     "estimated_value": 1440000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Toyota&model=Celica%20GT-Four&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 76,
@@ -605,7 +755,9 @@
     "model": "MR2 Turbo",
     "rarity": "Необычный",
     "estimated_value": 1440000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Toyota&model=MR2%20Turbo&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 77,
@@ -613,7 +765,9 @@
     "model": "Land Cruiser 80",
     "rarity": "Обычный",
     "estimated_value": 1450000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Toyota&model=Land%20Cruiser%2080&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 78,
@@ -621,7 +775,9 @@
     "model": "Land Cruiser 200",
     "rarity": "Обычный",
     "estimated_value": 1460000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Toyota&model=Land%20Cruiser%20200&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 79,
@@ -629,7 +785,9 @@
     "model": "GR Yaris",
     "rarity": "Необычный",
     "estimated_value": 1470000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Toyota&model=GR%20Yaris&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 80,
@@ -637,7 +795,9 @@
     "model": "Century",
     "rarity": "Обычный",
     "estimated_value": 1480000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Toyota&model=Century&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 81,
@@ -645,7 +805,9 @@
     "model": "Skyline GT-R R32",
     "rarity": "Обычный",
     "estimated_value": 1480000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Nissan&model=Skyline%20GT-R%20R32&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 82,
@@ -653,7 +815,9 @@
     "model": "Skyline GT-R R34",
     "rarity": "Редкий",
     "estimated_value": 1490000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Nissan&model=Skyline%20GT-R%20R34&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 83,
@@ -661,7 +825,9 @@
     "model": "GT-R R35",
     "rarity": "Обычный",
     "estimated_value": 1500000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Nissan&model=GT-R%20R35&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 84,
@@ -669,7 +835,9 @@
     "model": "Silvia S13",
     "rarity": "Обычный",
     "estimated_value": 1510000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Nissan&model=Silvia%20S13&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 85,
@@ -677,7 +845,9 @@
     "model": "Silvia S14",
     "rarity": "Необычный",
     "estimated_value": 1520000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Nissan&model=Silvia%20S14&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 86,
@@ -685,7 +855,9 @@
     "model": "Silvia S15",
     "rarity": "Обычный",
     "estimated_value": 1520000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Nissan&model=Silvia%20S15&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 87,
@@ -693,7 +865,9 @@
     "model": "370Z Nismo",
     "rarity": "Обычный",
     "estimated_value": 1530000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Nissan&model=370Z%20Nismo&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 88,
@@ -701,7 +875,9 @@
     "model": "300ZX Twin Turbo",
     "rarity": "Легендарный",
     "estimated_value": 1540000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Nissan&model=300ZX%20Twin%20Turbo&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 89,
@@ -709,7 +885,9 @@
     "model": "Patrol Y61",
     "rarity": "Обычный",
     "estimated_value": 1550000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Nissan&model=Patrol%20Y61&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 90,
@@ -717,7 +895,9 @@
     "model": "Fairlady Z",
     "rarity": "Обычный",
     "estimated_value": 1550000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Nissan&model=Fairlady%20Z&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 91,
@@ -725,7 +905,9 @@
     "model": "NSX NA1",
     "rarity": "Редкий",
     "estimated_value": 1560000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Honda&model=NSX%20NA1&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 92,
@@ -733,7 +915,9 @@
     "model": "NSX NC1",
     "rarity": "Обычный",
     "estimated_value": 1570000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Honda&model=NSX%20NC1&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 93,
@@ -741,7 +925,9 @@
     "model": "Civic Type R EK9",
     "rarity": "Обычный",
     "estimated_value": 1580000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Honda&model=Civic%20Type%20R%20EK9&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 94,
@@ -749,7 +935,9 @@
     "model": "Civic Type R FK8",
     "rarity": "Необычный",
     "estimated_value": 1590000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Honda&model=Civic%20Type%20R%20FK8&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 95,
@@ -757,7 +945,9 @@
     "model": "Civic Type R FL5",
     "rarity": "Обычный",
     "estimated_value": 1590000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Honda&model=Civic%20Type%20R%20FL5&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 96,
@@ -765,7 +955,9 @@
     "model": "Integra Type R DC2",
     "rarity": "Обычный",
     "estimated_value": 1600000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Honda&model=Integra%20Type%20R%20DC2&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 97,
@@ -773,7 +965,9 @@
     "model": "S2000",
     "rarity": "Необычный",
     "estimated_value": 1610000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Honda&model=S2000&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 98,
@@ -781,7 +975,9 @@
     "model": "Prelude VTi",
     "rarity": "Обычный",
     "estimated_value": 1620000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Honda&model=Prelude%20VTi&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 99,
@@ -789,7 +985,9 @@
     "model": "Accord Euro R",
     "rarity": "Обычный",
     "estimated_value": 1630000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Honda&model=Accord%20Euro%20R&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 100,
@@ -797,7 +995,9 @@
     "model": "CR-V",
     "rarity": "Редкий",
     "estimated_value": 1630000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Honda&model=CR-V&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 101,
@@ -805,7 +1005,9 @@
     "model": "RX-7 FD",
     "rarity": "Обычный",
     "estimated_value": 1640000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mazda&model=RX-7%20FD&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 102,
@@ -813,7 +1015,9 @@
     "model": "RX-8",
     "rarity": "Обычный",
     "estimated_value": 1650000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mazda&model=RX-8&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 103,
@@ -821,7 +1025,9 @@
     "model": "MX-5 NA",
     "rarity": "Необычный",
     "estimated_value": 1660000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mazda&model=MX-5%20NA&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 104,
@@ -829,7 +1035,9 @@
     "model": "MX-5 ND",
     "rarity": "Обычный",
     "estimated_value": 1670000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mazda&model=MX-5%20ND&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 105,
@@ -837,7 +1045,9 @@
     "model": "Mazdaspeed 3",
     "rarity": "Обычный",
     "estimated_value": 1670000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mazda&model=Mazdaspeed%203&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 106,
@@ -845,7 +1055,9 @@
     "model": "323 GTX",
     "rarity": "Необычный",
     "estimated_value": 1680000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mazda&model=323%20GTX&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 107,
@@ -853,7 +1065,9 @@
     "model": "Cosmo Sport",
     "rarity": "Обычный",
     "estimated_value": 1690000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mazda&model=Cosmo%20Sport&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 108,
@@ -861,7 +1075,9 @@
     "model": "6 MPS",
     "rarity": "Обычный",
     "estimated_value": 1700000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mazda&model=6%20MPS&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 109,
@@ -869,7 +1085,9 @@
     "model": "CX-5",
     "rarity": "Редкий",
     "estimated_value": 1710000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mazda&model=CX-5&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 110,
@@ -877,7 +1095,9 @@
     "model": "787B",
     "rarity": "Обычный",
     "estimated_value": 1710000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mazda&model=787B&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 111,
@@ -885,7 +1105,9 @@
     "model": "Impreza WRX STI 2004",
     "rarity": "Обычный",
     "estimated_value": 1720000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Subaru&model=Impreza%20WRX%20STI%202004&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 112,
@@ -893,7 +1115,9 @@
     "model": "Impreza WRX STI 2007",
     "rarity": "Необычный",
     "estimated_value": 1730000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Subaru&model=Impreza%20WRX%20STI%202007&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 113,
@@ -901,7 +1125,9 @@
     "model": "WRX STI 2015",
     "rarity": "Обычный",
     "estimated_value": 1740000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Subaru&model=WRX%20STI%202015&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 114,
@@ -909,7 +1135,9 @@
     "model": "BRZ",
     "rarity": "Обычный",
     "estimated_value": 1740000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Subaru&model=BRZ&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 115,
@@ -917,7 +1145,9 @@
     "model": "Legacy GT",
     "rarity": "Необычный",
     "estimated_value": 1750000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Subaru&model=Legacy%20GT&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 116,
@@ -925,7 +1155,9 @@
     "model": "Forester STI",
     "rarity": "Обычный",
     "estimated_value": 1760000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Subaru&model=Forester%20STI&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 117,
@@ -933,7 +1165,9 @@
     "model": "Impreza 22B",
     "rarity": "Легендарный",
     "estimated_value": 1770000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Subaru&model=Impreza%2022B&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 118,
@@ -941,7 +1175,9 @@
     "model": "SVX",
     "rarity": "Редкий",
     "estimated_value": 1780000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Subaru&model=SVX&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 119,
@@ -949,7 +1185,9 @@
     "model": "Levorg STI Sport",
     "rarity": "Обычный",
     "estimated_value": 1780000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Subaru&model=Levorg%20STI%20Sport&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 120,
@@ -957,7 +1195,9 @@
     "model": "WRX 2022",
     "rarity": "Обычный",
     "estimated_value": 1790000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Subaru&model=WRX%202022&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 121,
@@ -965,7 +1205,9 @@
     "model": "Lancer Evolution VI",
     "rarity": "Необычный",
     "estimated_value": 1800000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mitsubishi&model=Lancer%20Evolution%20VI&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 122,
@@ -973,7 +1215,9 @@
     "model": "Lancer Evolution VII",
     "rarity": "Обычный",
     "estimated_value": 1810000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mitsubishi&model=Lancer%20Evolution%20VII&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 123,
@@ -981,7 +1225,9 @@
     "model": "Lancer Evolution VIII",
     "rarity": "Обычный",
     "estimated_value": 1820000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mitsubishi&model=Lancer%20Evolution%20VIII&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 124,
@@ -989,7 +1235,9 @@
     "model": "Lancer Evolution IX",
     "rarity": "Необычный",
     "estimated_value": 1820000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mitsubishi&model=Lancer%20Evolution%20IX&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 125,
@@ -997,7 +1245,9 @@
     "model": "Lancer Evolution X",
     "rarity": "Обычный",
     "estimated_value": 1830000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mitsubishi&model=Lancer%20Evolution%20X&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 126,
@@ -1005,7 +1255,9 @@
     "model": "Eclipse GSX",
     "rarity": "Обычный",
     "estimated_value": 1840000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mitsubishi&model=Eclipse%20GSX&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 127,
@@ -1013,7 +1265,9 @@
     "model": "3000GT VR-4",
     "rarity": "Редкий",
     "estimated_value": 1850000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mitsubishi&model=3000GT%20VR-4&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 128,
@@ -1021,7 +1275,9 @@
     "model": "Pajero Evolution",
     "rarity": "Обычный",
     "estimated_value": 1860000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mitsubishi&model=Pajero%20Evolution&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 129,
@@ -1029,7 +1285,9 @@
     "model": "Galant VR-4",
     "rarity": "Обычный",
     "estimated_value": 1860000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mitsubishi&model=Galant%20VR-4&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 130,
@@ -1037,7 +1295,9 @@
     "model": "FTO GPX",
     "rarity": "Необычный",
     "estimated_value": 1870000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Mitsubishi&model=FTO%20GPX&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 131,
@@ -1045,7 +1305,9 @@
     "model": "Mustang GT 1967",
     "rarity": "Обычный",
     "estimated_value": 1880000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ford&model=Mustang%20GT%201967&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 132,
@@ -1053,7 +1315,9 @@
     "model": "Mustang Boss 302",
     "rarity": "Обычный",
     "estimated_value": 1890000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ford&model=Mustang%20Boss%20302&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 133,
@@ -1061,7 +1325,9 @@
     "model": "Mustang Shelby GT500",
     "rarity": "Необычный",
     "estimated_value": 1900000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ford&model=Mustang%20Shelby%20GT500&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 134,
@@ -1069,7 +1335,9 @@
     "model": "Mustang GT 2024",
     "rarity": "Обычный",
     "estimated_value": 1900000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ford&model=Mustang%20GT%202024&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 135,
@@ -1077,7 +1345,9 @@
     "model": "Focus RS Mk2",
     "rarity": "Обычный",
     "estimated_value": 1910000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ford&model=Focus%20RS%20Mk2&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 136,
@@ -1085,7 +1355,9 @@
     "model": "Focus RS Mk3",
     "rarity": "Редкий",
     "estimated_value": 1920000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ford&model=Focus%20RS%20Mk3&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 137,
@@ -1093,7 +1365,9 @@
     "model": "Escort RS Cosworth",
     "rarity": "Обычный",
     "estimated_value": 1930000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ford&model=Escort%20RS%20Cosworth&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 138,
@@ -1101,7 +1375,9 @@
     "model": "GT 2005",
     "rarity": "Обычный",
     "estimated_value": 1930000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ford&model=GT%202005&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 139,
@@ -1109,7 +1385,9 @@
     "model": "GT 2017",
     "rarity": "Необычный",
     "estimated_value": 1940000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ford&model=GT%202017&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 140,
@@ -1117,7 +1395,9 @@
     "model": "F-150 Raptor",
     "rarity": "Обычный",
     "estimated_value": 1950000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Ford&model=F-150%20Raptor&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 141,
@@ -1125,7 +1405,9 @@
     "model": "Camaro SS 1969",
     "rarity": "Обычный",
     "estimated_value": 1960000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Chevrolet&model=Camaro%20SS%201969&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 142,
@@ -1133,7 +1415,9 @@
     "model": "Camaro ZL1",
     "rarity": "Необычный",
     "estimated_value": 1970000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Chevrolet&model=Camaro%20ZL1&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 143,
@@ -1141,7 +1425,9 @@
     "model": "Corvette C6 Z06",
     "rarity": "Обычный",
     "estimated_value": 1970000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Chevrolet&model=Corvette%20C6%20Z06&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 144,
@@ -1149,7 +1435,9 @@
     "model": "Corvette C7 ZR1",
     "rarity": "Обычный",
     "estimated_value": 1980000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Chevrolet&model=Corvette%20C7%20ZR1&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 145,
@@ -1157,7 +1445,9 @@
     "model": "Corvette C8 Z06",
     "rarity": "Редкий",
     "estimated_value": 1990000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Chevrolet&model=Corvette%20C8%20Z06&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 146,
@@ -1165,7 +1455,9 @@
     "model": "Chevelle SS 454",
     "rarity": "Легендарный",
     "estimated_value": 2000000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Chevrolet&model=Chevelle%20SS%20454&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 147,
@@ -1173,7 +1465,9 @@
     "model": "Impala SS",
     "rarity": "Обычный",
     "estimated_value": 2010000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Chevrolet&model=Impala%20SS&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 148,
@@ -1181,7 +1475,9 @@
     "model": "Bel Air 1957",
     "rarity": "Необычный",
     "estimated_value": 2010000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Chevrolet&model=Bel%20Air%201957&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 149,
@@ -1189,7 +1485,9 @@
     "model": "Tahoe Z71",
     "rarity": "Обычный",
     "estimated_value": 2020000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Chevrolet&model=Tahoe%20Z71&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 150,
@@ -1197,7 +1495,9 @@
     "model": "Silverado 1500",
     "rarity": "Обычный",
     "estimated_value": 2030000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Chevrolet&model=Silverado%201500&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 151,
@@ -1205,7 +1505,9 @@
     "model": "Charger R/T 1969",
     "rarity": "Необычный",
     "estimated_value": 2040000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Dodge&model=Charger%20R%2FT%201969&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 152,
@@ -1213,7 +1515,9 @@
     "model": "Challenger SRT Hellcat",
     "rarity": "Обычный",
     "estimated_value": 2050000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Dodge&model=Challenger%20SRT%20Hellcat&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 153,
@@ -1221,7 +1525,9 @@
     "model": "Challenger Demon 170",
     "rarity": "Обычный",
     "estimated_value": 2050000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Dodge&model=Challenger%20Demon%20170&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 154,
@@ -1229,7 +1535,9 @@
     "model": "Charger SRT Hellcat",
     "rarity": "Редкий",
     "estimated_value": 2060000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Dodge&model=Charger%20SRT%20Hellcat&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 155,
@@ -1237,7 +1545,9 @@
     "model": "Viper GTS",
     "rarity": "Обычный",
     "estimated_value": 2070000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Dodge&model=Viper%20GTS&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 156,
@@ -1245,7 +1555,9 @@
     "model": "Viper ACR",
     "rarity": "Обычный",
     "estimated_value": 2080000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Dodge&model=Viper%20ACR&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 157,
@@ -1253,7 +1565,9 @@
     "model": "Durango SRT",
     "rarity": "Необычный",
     "estimated_value": 2090000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Dodge&model=Durango%20SRT&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 158,
@@ -1261,7 +1575,9 @@
     "model": "Ram 1500 TRX",
     "rarity": "Обычный",
     "estimated_value": 2090000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Dodge&model=Ram%201500%20TRX&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 159,
@@ -1269,7 +1585,9 @@
     "model": "Charger Daytona",
     "rarity": "Обычный",
     "estimated_value": 2100000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Dodge&model=Charger%20Daytona&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 160,
@@ -1277,7 +1595,9 @@
     "model": "Coronet Super Bee",
     "rarity": "Необычный",
     "estimated_value": 2110000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Dodge&model=Coronet%20Super%20Bee&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 161,
@@ -1285,7 +1605,9 @@
     "model": "E-Type Series 1",
     "rarity": "Обычный",
     "estimated_value": 2120000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Jaguar&model=E-Type%20Series%201&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 162,
@@ -1293,7 +1615,9 @@
     "model": "XJ220",
     "rarity": "Обычный",
     "estimated_value": 2120000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Jaguar&model=XJ220&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 163,
@@ -1301,7 +1625,9 @@
     "model": "XKR-S",
     "rarity": "Редкий",
     "estimated_value": 2130000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Jaguar&model=XKR-S&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 164,
@@ -1309,7 +1635,9 @@
     "model": "F-Type R",
     "rarity": "Обычный",
     "estimated_value": 2140000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Jaguar&model=F-Type%20R&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 165,
@@ -1317,7 +1645,9 @@
     "model": "F-Type SVR",
     "rarity": "Обычный",
     "estimated_value": 2150000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Jaguar&model=F-Type%20SVR&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 166,
@@ -1325,7 +1655,9 @@
     "model": "XFR-S",
     "rarity": "Необычный",
     "estimated_value": 2160000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Jaguar&model=XFR-S&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 167,
@@ -1333,7 +1665,9 @@
     "model": "XE SV Project 8",
     "rarity": "Обычный",
     "estimated_value": 2160000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Jaguar&model=XE%20SV%20Project%208&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 168,
@@ -1341,7 +1675,9 @@
     "model": "XJ Supersport",
     "rarity": "Обычный",
     "estimated_value": 2170000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Jaguar&model=XJ%20Supersport&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 169,
@@ -1349,7 +1685,9 @@
     "model": "I-Pace",
     "rarity": "Необычный",
     "estimated_value": 2180000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Jaguar&model=I-Pace&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 170,
@@ -1357,7 +1695,9 @@
     "model": "XK120",
     "rarity": "Обычный",
     "estimated_value": 2190000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Jaguar&model=XK120&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 171,
@@ -1365,7 +1705,9 @@
     "model": "Defender 90",
     "rarity": "Обычный",
     "estimated_value": 2200000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Land%20Rover&model=Defender%2090&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 172,
@@ -1373,7 +1715,9 @@
     "model": "Defender 110",
     "rarity": "Редкий",
     "estimated_value": 2200000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Land%20Rover&model=Defender%20110&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 173,
@@ -1381,7 +1725,9 @@
     "model": "Defender Octa",
     "rarity": "Обычный",
     "estimated_value": 2210000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Land%20Rover&model=Defender%20Octa&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 174,
@@ -1389,7 +1735,9 @@
     "model": "Range Rover Sport SVR",
     "rarity": "Обычный",
     "estimated_value": 2220000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Land%20Rover&model=Range%20Rover%20Sport%20SVR&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 175,
@@ -1397,7 +1745,9 @@
     "model": "Range Rover Autobiography",
     "rarity": "Легендарный",
     "estimated_value": 2230000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Land%20Rover&model=Range%20Rover%20Autobiography&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 176,
@@ -1405,7 +1755,9 @@
     "model": "Range Rover Velar",
     "rarity": "Обычный",
     "estimated_value": 2240000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Land%20Rover&model=Range%20Rover%20Velar&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 177,
@@ -1413,7 +1765,9 @@
     "model": "Discovery 4",
     "rarity": "Обычный",
     "estimated_value": 2240000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Land%20Rover&model=Discovery%204&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 178,
@@ -1421,7 +1775,9 @@
     "model": "Discovery 5",
     "rarity": "Необычный",
     "estimated_value": 2250000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Land%20Rover&model=Discovery%205&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 179,
@@ -1429,7 +1785,9 @@
     "model": "Freelander 2",
     "rarity": "Обычный",
     "estimated_value": 2260000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Land%20Rover&model=Freelander%202&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 180,
@@ -1437,7 +1795,9 @@
     "model": "Range Rover Classic",
     "rarity": "Обычный",
     "estimated_value": 2270000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Land%20Rover&model=Range%20Rover%20Classic&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 181,
@@ -1445,7 +1805,9 @@
     "model": "850 T-5R",
     "rarity": "Редкий",
     "estimated_value": 2280000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volvo&model=850%20T-5R&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 182,
@@ -1453,7 +1815,9 @@
     "model": "V70 R",
     "rarity": "Обычный",
     "estimated_value": 2280000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volvo&model=V70%20R&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 183,
@@ -1461,7 +1825,9 @@
     "model": "S60 Polestar",
     "rarity": "Обычный",
     "estimated_value": 2290000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volvo&model=S60%20Polestar&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 184,
@@ -1469,7 +1835,9 @@
     "model": "V60 Polestar",
     "rarity": "Необычный",
     "estimated_value": 2300000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volvo&model=V60%20Polestar&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 185,
@@ -1477,7 +1845,9 @@
     "model": "S90 T8",
     "rarity": "Обычный",
     "estimated_value": 2310000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volvo&model=S90%20T8&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 186,
@@ -1485,7 +1855,9 @@
     "model": "XC90 T8",
     "rarity": "Обычный",
     "estimated_value": 2320000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volvo&model=XC90%20T8&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 187,
@@ -1493,7 +1865,9 @@
     "model": "240 Turbo",
     "rarity": "Необычный",
     "estimated_value": 2320000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volvo&model=240%20Turbo&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 188,
@@ -1501,7 +1875,9 @@
     "model": "C30 T5",
     "rarity": "Обычный",
     "estimated_value": 2330000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volvo&model=C30%20T5&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 189,
@@ -1509,7 +1885,9 @@
     "model": "940 Turbo",
     "rarity": "Обычный",
     "estimated_value": 2340000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volvo&model=940%20Turbo&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 190,
@@ -1517,7 +1895,9 @@
     "model": "EX30 Twin Motor",
     "rarity": "Редкий",
     "estimated_value": 2350000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Volvo&model=EX30%20Twin%20Motor&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 191,
@@ -1525,7 +1905,9 @@
     "model": "Clio V6",
     "rarity": "Обычный",
     "estimated_value": 2350000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Renault&model=Clio%20V6&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 192,
@@ -1533,7 +1915,9 @@
     "model": "Clio RS 197",
     "rarity": "Обычный",
     "estimated_value": 2360000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Renault&model=Clio%20RS%20197&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 193,
@@ -1541,7 +1925,9 @@
     "model": "Megane RS 275",
     "rarity": "Необычный",
     "estimated_value": 2370000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Renault&model=Megane%20RS%20275&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 194,
@@ -1549,7 +1935,9 @@
     "model": "Megane RS Trophy-R",
     "rarity": "Обычный",
     "estimated_value": 2380000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Renault&model=Megane%20RS%20Trophy-R&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 195,
@@ -1557,7 +1945,9 @@
     "model": "5 Turbo",
     "rarity": "Обычный",
     "estimated_value": 2390000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Renault&model=5%20Turbo&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 196,
@@ -1565,7 +1955,9 @@
     "model": "Alpine A110",
     "rarity": "Необычный",
     "estimated_value": 2390000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Renault&model=Alpine%20A110&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 197,
@@ -1573,7 +1965,9 @@
     "model": "Safrane Biturbo",
     "rarity": "Обычный",
     "estimated_value": 2400000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Renault&model=Safrane%20Biturbo&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 198,
@@ -1581,7 +1975,9 @@
     "model": "Sport Spider",
     "rarity": "Обычный",
     "estimated_value": 2410000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Renault&model=Sport%20Spider&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 199,
@@ -1589,7 +1985,9 @@
     "model": "Twingo RS",
     "rarity": "Редкий",
     "estimated_value": 2420000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Renault&model=Twingo%20RS&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 200,
@@ -1597,7 +1995,9 @@
     "model": "R.S.01",
     "rarity": "Обычный",
     "estimated_value": 2430000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Renault&model=R.S.01&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 201,
@@ -1605,7 +2005,9 @@
     "model": "205 GTI",
     "rarity": "Обычный",
     "estimated_value": 2430000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Peugeot&model=205%20GTI&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 202,
@@ -1613,7 +2015,9 @@
     "model": "306 GTI-6",
     "rarity": "Необычный",
     "estimated_value": 2440000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Peugeot&model=306%20GTI-6&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 203,
@@ -1621,7 +2025,9 @@
     "model": "405 Mi16",
     "rarity": "Обычный",
     "estimated_value": 2450000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Peugeot&model=405%20Mi16&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 204,
@@ -1629,7 +2035,9 @@
     "model": "406 Coupe V6",
     "rarity": "Легендарный",
     "estimated_value": 2460000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Peugeot&model=406%20Coupe%20V6&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 205,
@@ -1637,7 +2045,9 @@
     "model": "206 RC",
     "rarity": "Необычный",
     "estimated_value": 2470000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Peugeot&model=206%20RC&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 206,
@@ -1645,7 +2055,9 @@
     "model": "208 GTi",
     "rarity": "Обычный",
     "estimated_value": 2470000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Peugeot&model=208%20GTi&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 207,
@@ -1653,7 +2065,9 @@
     "model": "308 GTi",
     "rarity": "Обычный",
     "estimated_value": 2480000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Peugeot&model=308%20GTi&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 208,
@@ -1661,7 +2075,9 @@
     "model": "RCZ R",
     "rarity": "Редкий",
     "estimated_value": 2490000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Peugeot&model=RCZ%20R&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 209,
@@ -1669,7 +2085,9 @@
     "model": "508 PSE",
     "rarity": "Обычный",
     "estimated_value": 2500000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Peugeot&model=508%20PSE&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 210,
@@ -1677,7 +2095,9 @@
     "model": "9X8",
     "rarity": "Обычный",
     "estimated_value": 2510000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Peugeot&model=9X8&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 211,
@@ -1685,7 +2105,9 @@
     "model": "Giulia Quadrifoglio",
     "rarity": "Необычный",
     "estimated_value": 2510000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Alfa%20Romeo&model=Giulia%20Quadrifoglio&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 212,
@@ -1693,7 +2115,9 @@
     "model": "Stelvio Quadrifoglio",
     "rarity": "Обычный",
     "estimated_value": 2520000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Alfa%20Romeo&model=Stelvio%20Quadrifoglio&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 213,
@@ -1701,7 +2125,9 @@
     "model": "4C",
     "rarity": "Обычный",
     "estimated_value": 2530000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Alfa%20Romeo&model=4C&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 214,
@@ -1709,7 +2135,9 @@
     "model": "8C Competizione",
     "rarity": "Необычный",
     "estimated_value": 2540000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Alfa%20Romeo&model=8C%20Competizione&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 215,
@@ -1717,7 +2145,9 @@
     "model": "33 Stradale",
     "rarity": "Обычный",
     "estimated_value": 2540000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Alfa%20Romeo&model=33%20Stradale&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 216,
@@ -1725,7 +2155,9 @@
     "model": "GTV6",
     "rarity": "Обычный",
     "estimated_value": 2550000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Alfa%20Romeo&model=GTV6&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 217,
@@ -1733,7 +2165,9 @@
     "model": "155 Q4",
     "rarity": "Редкий",
     "estimated_value": 2560000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Alfa%20Romeo&model=155%20Q4&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 218,
@@ -1741,7 +2175,9 @@
     "model": "147 GTA",
     "rarity": "Обычный",
     "estimated_value": 2570000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Alfa%20Romeo&model=147%20GTA&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 219,
@@ -1749,7 +2185,9 @@
     "model": "Brera V6",
     "rarity": "Обычный",
     "estimated_value": 2580000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Alfa%20Romeo&model=Brera%20V6&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 220,
@@ -1757,7 +2195,9 @@
     "model": "Giulietta QV",
     "rarity": "Необычный",
     "estimated_value": 2580000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Alfa%20Romeo&model=Giulietta%20QV&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 221,
@@ -1765,7 +2205,9 @@
     "model": "F1",
     "rarity": "Обычный",
     "estimated_value": 2590000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=McLaren&model=F1&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 222,
@@ -1773,7 +2215,9 @@
     "model": "12C",
     "rarity": "Обычный",
     "estimated_value": 2600000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=McLaren&model=12C&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 223,
@@ -1781,7 +2225,9 @@
     "model": "650S",
     "rarity": "Необычный",
     "estimated_value": 2610000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=McLaren&model=650S&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 224,
@@ -1789,7 +2235,9 @@
     "model": "675LT",
     "rarity": "Обычный",
     "estimated_value": 2620000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=McLaren&model=675LT&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 225,
@@ -1797,7 +2245,9 @@
     "model": "720S",
     "rarity": "Обычный",
     "estimated_value": 2620000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=McLaren&model=720S&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 226,
@@ -1805,7 +2255,9 @@
     "model": "765LT",
     "rarity": "Редкий",
     "estimated_value": 2630000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=McLaren&model=765LT&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 227,
@@ -1813,7 +2265,9 @@
     "model": "Artura",
     "rarity": "Обычный",
     "estimated_value": 2640000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=McLaren&model=Artura&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 228,
@@ -1821,7 +2275,9 @@
     "model": "P1",
     "rarity": "Обычный",
     "estimated_value": 2650000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=McLaren&model=P1&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 229,
@@ -1829,7 +2285,9 @@
     "model": "Senna",
     "rarity": "Необычный",
     "estimated_value": 2660000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=McLaren&model=Senna&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 230,
@@ -1837,7 +2295,9 @@
     "model": "Speedtail",
     "rarity": "Обычный",
     "estimated_value": 2660000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=McLaren&model=Speedtail&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 231,
@@ -1845,7 +2305,9 @@
     "model": "DB5",
     "rarity": "Обычный",
     "estimated_value": 2670000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Aston%20Martin&model=DB5&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 232,
@@ -1853,7 +2315,9 @@
     "model": "DB7 Vantage",
     "rarity": "Необычный",
     "estimated_value": 2680000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Aston%20Martin&model=DB7%20Vantage&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 233,
@@ -1861,7 +2325,9 @@
     "model": "DB9",
     "rarity": "Легендарный",
     "estimated_value": 2690000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Aston%20Martin&model=DB9&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 234,
@@ -1869,7 +2335,9 @@
     "model": "DBS Superleggera",
     "rarity": "Обычный",
     "estimated_value": 2700000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Aston%20Martin&model=DBS%20Superleggera&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 235,
@@ -1877,7 +2345,9 @@
     "model": "V8 Vantage",
     "rarity": "Редкий",
     "estimated_value": 2700000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Aston%20Martin&model=V8%20Vantage&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 236,
@@ -1885,7 +2355,9 @@
     "model": "V12 Vantage",
     "rarity": "Обычный",
     "estimated_value": 2710000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Aston%20Martin&model=V12%20Vantage&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 237,
@@ -1893,7 +2365,9 @@
     "model": "Vanquish",
     "rarity": "Обычный",
     "estimated_value": 2720000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Aston%20Martin&model=Vanquish&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 238,
@@ -1901,7 +2375,9 @@
     "model": "Valkyrie",
     "rarity": "Необычный",
     "estimated_value": 2730000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Aston%20Martin&model=Valkyrie&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 239,
@@ -1909,7 +2385,9 @@
     "model": "One-77",
     "rarity": "Обычный",
     "estimated_value": 2730000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Aston%20Martin&model=One-77&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 240,
@@ -1917,7 +2395,9 @@
     "model": "DBX707",
     "rarity": "Обычный",
     "estimated_value": 2740000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Aston%20Martin&model=DBX707&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 241,
@@ -1925,7 +2405,9 @@
     "model": "Roadster 2008",
     "rarity": "Необычный",
     "estimated_value": 2750000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Tesla&model=Roadster%202008&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 242,
@@ -1933,7 +2415,9 @@
     "model": "Model S P85D",
     "rarity": "Обычный",
     "estimated_value": 2760000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Tesla&model=Model%20S%20P85D&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 243,
@@ -1941,7 +2425,9 @@
     "model": "Model S Plaid",
     "rarity": "Обычный",
     "estimated_value": 2770000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Tesla&model=Model%20S%20Plaid&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 244,
@@ -1949,7 +2435,9 @@
     "model": "Model 3 Performance",
     "rarity": "Редкий",
     "estimated_value": 2770000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Tesla&model=Model%203%20Performance&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 245,
@@ -1957,7 +2445,9 @@
     "model": "Model Y Performance",
     "rarity": "Обычный",
     "estimated_value": 2780000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Tesla&model=Model%20Y%20Performance&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 246,
@@ -1965,7 +2455,9 @@
     "model": "Model X Plaid",
     "rarity": "Обычный",
     "estimated_value": 2790000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Tesla&model=Model%20X%20Plaid&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 247,
@@ -1973,7 +2465,9 @@
     "model": "Cybertruck AWD",
     "rarity": "Необычный",
     "estimated_value": 2800000,
-    "condition": "Требует ремонта"
+    "condition": "Требует ремонта",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Tesla&model=Cybertruck%20AWD&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 248,
@@ -1981,7 +2475,9 @@
     "model": "Cybertruck Cyberbeast",
     "rarity": "Обычный",
     "estimated_value": 2810000,
-    "condition": "После ДТП"
+    "condition": "После ДТП",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Tesla&model=Cybertruck%20Cyberbeast&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 249,
@@ -1989,7 +2485,9 @@
     "model": "Model S 100D",
     "rarity": "Обычный",
     "estimated_value": 2810000,
-    "condition": "Отличное"
+    "condition": "Отличное",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Tesla&model=Model%20S%20100D&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   },
   {
     "id": 250,
@@ -1997,6 +2495,8 @@
     "model": "Roadster 2.0",
     "rarity": "Необычный",
     "estimated_value": 2820000,
-    "condition": "Хорошее"
+    "condition": "Хорошее",
+    "photo_api_url": "https://carapi.trustcar.info/getImage?make=Tesla&model=Roadster%202.0&format=json",
+    "photo_source": "Wikimedia Commons via CarAPI; image and license availability verified at runtime"
   }
 ]
