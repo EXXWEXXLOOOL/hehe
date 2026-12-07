@@ -1,0 +1,2002 @@
+[
+  {
+    "id": 1,
+    "make": "BMW",
+    "model": "M3 E30",
+    "rarity": "Легендарный",
+    "estimated_value": 850000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 2,
+    "make": "BMW",
+    "model": "M3 E46",
+    "rarity": "Обычный",
+    "estimated_value": 860000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 3,
+    "make": "BMW",
+    "model": "M3 E92",
+    "rarity": "Обычный",
+    "estimated_value": 870000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 4,
+    "make": "BMW",
+    "model": "M3 F80",
+    "rarity": "Необычный",
+    "estimated_value": 870000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 5,
+    "make": "BMW",
+    "model": "M3 G80",
+    "rarity": "Обычный",
+    "estimated_value": 880000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 6,
+    "make": "BMW",
+    "model": "M4 F82",
+    "rarity": "Обычный",
+    "estimated_value": 890000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 7,
+    "make": "BMW",
+    "model": "M5 E39",
+    "rarity": "Необычный",
+    "estimated_value": 900000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 8,
+    "make": "BMW",
+    "model": "M5 F90",
+    "rarity": "Обычный",
+    "estimated_value": 910000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 9,
+    "make": "BMW",
+    "model": "M5 CS",
+    "rarity": "Обычный",
+    "estimated_value": 910000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 10,
+    "make": "BMW",
+    "model": "i8",
+    "rarity": "Редкий",
+    "estimated_value": 920000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 11,
+    "make": "Mercedes-Benz",
+    "model": "190E 2.5-16",
+    "rarity": "Обычный",
+    "estimated_value": 930000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 12,
+    "make": "Mercedes-Benz",
+    "model": "C 63 AMG W204",
+    "rarity": "Обычный",
+    "estimated_value": 940000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 13,
+    "make": "Mercedes-Benz",
+    "model": "C 63 S W205",
+    "rarity": "Необычный",
+    "estimated_value": 950000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 14,
+    "make": "Mercedes-Benz",
+    "model": "E 55 AMG",
+    "rarity": "Обычный",
+    "estimated_value": 950000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 15,
+    "make": "Mercedes-Benz",
+    "model": "E 63 S W213",
+    "rarity": "Обычный",
+    "estimated_value": 960000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 16,
+    "make": "Mercedes-Benz",
+    "model": "S 600 W140",
+    "rarity": "Необычный",
+    "estimated_value": 970000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 17,
+    "make": "Mercedes-Benz",
+    "model": "S 63 AMG",
+    "rarity": "Обычный",
+    "estimated_value": 980000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 18,
+    "make": "Mercedes-Benz",
+    "model": "AMG GT",
+    "rarity": "Обычный",
+    "estimated_value": 980000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 19,
+    "make": "Mercedes-Benz",
+    "model": "AMG GT R",
+    "rarity": "Редкий",
+    "estimated_value": 990000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 20,
+    "make": "Mercedes-Benz",
+    "model": "G 63 AMG",
+    "rarity": "Обычный",
+    "estimated_value": 1000000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 21,
+    "make": "Audi",
+    "model": "RS2 Avant",
+    "rarity": "Обычный",
+    "estimated_value": 1010000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 22,
+    "make": "Audi",
+    "model": "RS3 Sportback",
+    "rarity": "Необычный",
+    "estimated_value": 1020000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 23,
+    "make": "Audi",
+    "model": "RS4 B5",
+    "rarity": "Обычный",
+    "estimated_value": 1020000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 24,
+    "make": "Audi",
+    "model": "RS4 Avant B9",
+    "rarity": "Обычный",
+    "estimated_value": 1030000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 25,
+    "make": "Audi",
+    "model": "RS5 Coupe",
+    "rarity": "Необычный",
+    "estimated_value": 1040000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 26,
+    "make": "Audi",
+    "model": "RS6 Avant C7",
+    "rarity": "Обычный",
+    "estimated_value": 1050000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 27,
+    "make": "Audi",
+    "model": "RS6 Avant C8",
+    "rarity": "Обычный",
+    "estimated_value": 1060000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 28,
+    "make": "Audi",
+    "model": "RS7 Sportback",
+    "rarity": "Редкий",
+    "estimated_value": 1060000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 29,
+    "make": "Audi",
+    "model": "R8 V10",
+    "rarity": "Обычный",
+    "estimated_value": 1070000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 30,
+    "make": "Audi",
+    "model": "TT RS",
+    "rarity": "Легендарный",
+    "estimated_value": 1080000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 31,
+    "make": "Volkswagen",
+    "model": "Golf GTI Mk2",
+    "rarity": "Необычный",
+    "estimated_value": 1090000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 32,
+    "make": "Volkswagen",
+    "model": "Golf GTI Mk5",
+    "rarity": "Обычный",
+    "estimated_value": 1100000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 33,
+    "make": "Volkswagen",
+    "model": "Golf GTI Mk7",
+    "rarity": "Обычный",
+    "estimated_value": 1100000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 34,
+    "make": "Volkswagen",
+    "model": "Golf R Mk7",
+    "rarity": "Необычный",
+    "estimated_value": 1110000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 35,
+    "make": "Volkswagen",
+    "model": "Golf R Mk8",
+    "rarity": "Обычный",
+    "estimated_value": 1120000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 36,
+    "make": "Volkswagen",
+    "model": "Scirocco R",
+    "rarity": "Обычный",
+    "estimated_value": 1130000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 37,
+    "make": "Volkswagen",
+    "model": "Passat R36",
+    "rarity": "Редкий",
+    "estimated_value": 1140000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 38,
+    "make": "Volkswagen",
+    "model": "Arteon R",
+    "rarity": "Обычный",
+    "estimated_value": 1140000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 39,
+    "make": "Volkswagen",
+    "model": "Touareg V10 TDI",
+    "rarity": "Обычный",
+    "estimated_value": 1150000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 40,
+    "make": "Volkswagen",
+    "model": "Polo GTI",
+    "rarity": "Необычный",
+    "estimated_value": 1160000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 41,
+    "make": "Porsche",
+    "model": "911 Carrera 3.2",
+    "rarity": "Обычный",
+    "estimated_value": 1170000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 42,
+    "make": "Porsche",
+    "model": "911 Carrera S 991",
+    "rarity": "Обычный",
+    "estimated_value": 1170000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 43,
+    "make": "Porsche",
+    "model": "911 GT3 991",
+    "rarity": "Необычный",
+    "estimated_value": 1180000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 44,
+    "make": "Porsche",
+    "model": "911 GT3 RS 992",
+    "rarity": "Обычный",
+    "estimated_value": 1190000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 45,
+    "make": "Porsche",
+    "model": "911 Turbo S 992",
+    "rarity": "Обычный",
+    "estimated_value": 1200000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 46,
+    "make": "Porsche",
+    "model": "918 Spyder",
+    "rarity": "Редкий",
+    "estimated_value": 1210000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 47,
+    "make": "Porsche",
+    "model": "Carrera GT",
+    "rarity": "Обычный",
+    "estimated_value": 1210000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 48,
+    "make": "Porsche",
+    "model": "Cayman GT4",
+    "rarity": "Обычный",
+    "estimated_value": 1220000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 49,
+    "make": "Porsche",
+    "model": "Panamera Turbo S",
+    "rarity": "Необычный",
+    "estimated_value": 1230000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 50,
+    "make": "Porsche",
+    "model": "Taycan Turbo S",
+    "rarity": "Обычный",
+    "estimated_value": 1240000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 51,
+    "make": "Ferrari",
+    "model": "F40",
+    "rarity": "Обычный",
+    "estimated_value": 1250000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 52,
+    "make": "Ferrari",
+    "model": "F50",
+    "rarity": "Необычный",
+    "estimated_value": 1250000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 53,
+    "make": "Ferrari",
+    "model": "Enzo",
+    "rarity": "Обычный",
+    "estimated_value": 1260000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 54,
+    "make": "Ferrari",
+    "model": "458 Italia",
+    "rarity": "Обычный",
+    "estimated_value": 1270000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 55,
+    "make": "Ferrari",
+    "model": "488 GTB",
+    "rarity": "Редкий",
+    "estimated_value": 1280000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 56,
+    "make": "Ferrari",
+    "model": "F8 Tributo",
+    "rarity": "Обычный",
+    "estimated_value": 1290000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 57,
+    "make": "Ferrari",
+    "model": "812 Superfast",
+    "rarity": "Обычный",
+    "estimated_value": 1290000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 58,
+    "make": "Ferrari",
+    "model": "SF90 Stradale",
+    "rarity": "Необычный",
+    "estimated_value": 1300000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 59,
+    "make": "Ferrari",
+    "model": "Roma",
+    "rarity": "Легендарный",
+    "estimated_value": 1310000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 60,
+    "make": "Ferrari",
+    "model": "LaFerrari",
+    "rarity": "Обычный",
+    "estimated_value": 1320000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 61,
+    "make": "Lamborghini",
+    "model": "Gallardo",
+    "rarity": "Необычный",
+    "estimated_value": 1330000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 62,
+    "make": "Lamborghini",
+    "model": "Murcielago",
+    "rarity": "Обычный",
+    "estimated_value": 1330000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 63,
+    "make": "Lamborghini",
+    "model": "Aventador SVJ",
+    "rarity": "Обычный",
+    "estimated_value": 1340000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 64,
+    "make": "Lamborghini",
+    "model": "Huracan EVO",
+    "rarity": "Редкий",
+    "estimated_value": 1350000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 65,
+    "make": "Lamborghini",
+    "model": "Huracan STO",
+    "rarity": "Обычный",
+    "estimated_value": 1360000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 66,
+    "make": "Lamborghini",
+    "model": "Urus",
+    "rarity": "Обычный",
+    "estimated_value": 1360000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 67,
+    "make": "Lamborghini",
+    "model": "Diablo",
+    "rarity": "Необычный",
+    "estimated_value": 1370000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 68,
+    "make": "Lamborghini",
+    "model": "Countach",
+    "rarity": "Обычный",
+    "estimated_value": 1380000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 69,
+    "make": "Lamborghini",
+    "model": "Revuelto",
+    "rarity": "Обычный",
+    "estimated_value": 1390000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 70,
+    "make": "Lamborghini",
+    "model": "Sian FKP 37",
+    "rarity": "Необычный",
+    "estimated_value": 1400000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 71,
+    "make": "Toyota",
+    "model": "Supra A80",
+    "rarity": "Обычный",
+    "estimated_value": 1400000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 72,
+    "make": "Toyota",
+    "model": "GR Supra",
+    "rarity": "Обычный",
+    "estimated_value": 1410000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 73,
+    "make": "Toyota",
+    "model": "AE86 Sprinter Trueno",
+    "rarity": "Редкий",
+    "estimated_value": 1420000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 74,
+    "make": "Toyota",
+    "model": "GR86",
+    "rarity": "Обычный",
+    "estimated_value": 1430000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 75,
+    "make": "Toyota",
+    "model": "Celica GT-Four",
+    "rarity": "Обычный",
+    "estimated_value": 1440000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 76,
+    "make": "Toyota",
+    "model": "MR2 Turbo",
+    "rarity": "Необычный",
+    "estimated_value": 1440000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 77,
+    "make": "Toyota",
+    "model": "Land Cruiser 80",
+    "rarity": "Обычный",
+    "estimated_value": 1450000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 78,
+    "make": "Toyota",
+    "model": "Land Cruiser 200",
+    "rarity": "Обычный",
+    "estimated_value": 1460000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 79,
+    "make": "Toyota",
+    "model": "GR Yaris",
+    "rarity": "Необычный",
+    "estimated_value": 1470000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 80,
+    "make": "Toyota",
+    "model": "Century",
+    "rarity": "Обычный",
+    "estimated_value": 1480000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 81,
+    "make": "Nissan",
+    "model": "Skyline GT-R R32",
+    "rarity": "Обычный",
+    "estimated_value": 1480000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 82,
+    "make": "Nissan",
+    "model": "Skyline GT-R R34",
+    "rarity": "Редкий",
+    "estimated_value": 1490000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 83,
+    "make": "Nissan",
+    "model": "GT-R R35",
+    "rarity": "Обычный",
+    "estimated_value": 1500000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 84,
+    "make": "Nissan",
+    "model": "Silvia S13",
+    "rarity": "Обычный",
+    "estimated_value": 1510000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 85,
+    "make": "Nissan",
+    "model": "Silvia S14",
+    "rarity": "Необычный",
+    "estimated_value": 1520000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 86,
+    "make": "Nissan",
+    "model": "Silvia S15",
+    "rarity": "Обычный",
+    "estimated_value": 1520000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 87,
+    "make": "Nissan",
+    "model": "370Z Nismo",
+    "rarity": "Обычный",
+    "estimated_value": 1530000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 88,
+    "make": "Nissan",
+    "model": "300ZX Twin Turbo",
+    "rarity": "Легендарный",
+    "estimated_value": 1540000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 89,
+    "make": "Nissan",
+    "model": "Patrol Y61",
+    "rarity": "Обычный",
+    "estimated_value": 1550000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 90,
+    "make": "Nissan",
+    "model": "Fairlady Z",
+    "rarity": "Обычный",
+    "estimated_value": 1550000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 91,
+    "make": "Honda",
+    "model": "NSX NA1",
+    "rarity": "Редкий",
+    "estimated_value": 1560000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 92,
+    "make": "Honda",
+    "model": "NSX NC1",
+    "rarity": "Обычный",
+    "estimated_value": 1570000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 93,
+    "make": "Honda",
+    "model": "Civic Type R EK9",
+    "rarity": "Обычный",
+    "estimated_value": 1580000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 94,
+    "make": "Honda",
+    "model": "Civic Type R FK8",
+    "rarity": "Необычный",
+    "estimated_value": 1590000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 95,
+    "make": "Honda",
+    "model": "Civic Type R FL5",
+    "rarity": "Обычный",
+    "estimated_value": 1590000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 96,
+    "make": "Honda",
+    "model": "Integra Type R DC2",
+    "rarity": "Обычный",
+    "estimated_value": 1600000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 97,
+    "make": "Honda",
+    "model": "S2000",
+    "rarity": "Необычный",
+    "estimated_value": 1610000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 98,
+    "make": "Honda",
+    "model": "Prelude VTi",
+    "rarity": "Обычный",
+    "estimated_value": 1620000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 99,
+    "make": "Honda",
+    "model": "Accord Euro R",
+    "rarity": "Обычный",
+    "estimated_value": 1630000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 100,
+    "make": "Honda",
+    "model": "CR-V",
+    "rarity": "Редкий",
+    "estimated_value": 1630000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 101,
+    "make": "Mazda",
+    "model": "RX-7 FD",
+    "rarity": "Обычный",
+    "estimated_value": 1640000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 102,
+    "make": "Mazda",
+    "model": "RX-8",
+    "rarity": "Обычный",
+    "estimated_value": 1650000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 103,
+    "make": "Mazda",
+    "model": "MX-5 NA",
+    "rarity": "Необычный",
+    "estimated_value": 1660000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 104,
+    "make": "Mazda",
+    "model": "MX-5 ND",
+    "rarity": "Обычный",
+    "estimated_value": 1670000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 105,
+    "make": "Mazda",
+    "model": "Mazdaspeed 3",
+    "rarity": "Обычный",
+    "estimated_value": 1670000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 106,
+    "make": "Mazda",
+    "model": "323 GTX",
+    "rarity": "Необычный",
+    "estimated_value": 1680000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 107,
+    "make": "Mazda",
+    "model": "Cosmo Sport",
+    "rarity": "Обычный",
+    "estimated_value": 1690000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 108,
+    "make": "Mazda",
+    "model": "6 MPS",
+    "rarity": "Обычный",
+    "estimated_value": 1700000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 109,
+    "make": "Mazda",
+    "model": "CX-5",
+    "rarity": "Редкий",
+    "estimated_value": 1710000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 110,
+    "make": "Mazda",
+    "model": "787B",
+    "rarity": "Обычный",
+    "estimated_value": 1710000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 111,
+    "make": "Subaru",
+    "model": "Impreza WRX STI 2004",
+    "rarity": "Обычный",
+    "estimated_value": 1720000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 112,
+    "make": "Subaru",
+    "model": "Impreza WRX STI 2007",
+    "rarity": "Необычный",
+    "estimated_value": 1730000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 113,
+    "make": "Subaru",
+    "model": "WRX STI 2015",
+    "rarity": "Обычный",
+    "estimated_value": 1740000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 114,
+    "make": "Subaru",
+    "model": "BRZ",
+    "rarity": "Обычный",
+    "estimated_value": 1740000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 115,
+    "make": "Subaru",
+    "model": "Legacy GT",
+    "rarity": "Необычный",
+    "estimated_value": 1750000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 116,
+    "make": "Subaru",
+    "model": "Forester STI",
+    "rarity": "Обычный",
+    "estimated_value": 1760000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 117,
+    "make": "Subaru",
+    "model": "Impreza 22B",
+    "rarity": "Легендарный",
+    "estimated_value": 1770000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 118,
+    "make": "Subaru",
+    "model": "SVX",
+    "rarity": "Редкий",
+    "estimated_value": 1780000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 119,
+    "make": "Subaru",
+    "model": "Levorg STI Sport",
+    "rarity": "Обычный",
+    "estimated_value": 1780000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 120,
+    "make": "Subaru",
+    "model": "WRX 2022",
+    "rarity": "Обычный",
+    "estimated_value": 1790000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 121,
+    "make": "Mitsubishi",
+    "model": "Lancer Evolution VI",
+    "rarity": "Необычный",
+    "estimated_value": 1800000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 122,
+    "make": "Mitsubishi",
+    "model": "Lancer Evolution VII",
+    "rarity": "Обычный",
+    "estimated_value": 1810000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 123,
+    "make": "Mitsubishi",
+    "model": "Lancer Evolution VIII",
+    "rarity": "Обычный",
+    "estimated_value": 1820000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 124,
+    "make": "Mitsubishi",
+    "model": "Lancer Evolution IX",
+    "rarity": "Необычный",
+    "estimated_value": 1820000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 125,
+    "make": "Mitsubishi",
+    "model": "Lancer Evolution X",
+    "rarity": "Обычный",
+    "estimated_value": 1830000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 126,
+    "make": "Mitsubishi",
+    "model": "Eclipse GSX",
+    "rarity": "Обычный",
+    "estimated_value": 1840000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 127,
+    "make": "Mitsubishi",
+    "model": "3000GT VR-4",
+    "rarity": "Редкий",
+    "estimated_value": 1850000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 128,
+    "make": "Mitsubishi",
+    "model": "Pajero Evolution",
+    "rarity": "Обычный",
+    "estimated_value": 1860000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 129,
+    "make": "Mitsubishi",
+    "model": "Galant VR-4",
+    "rarity": "Обычный",
+    "estimated_value": 1860000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 130,
+    "make": "Mitsubishi",
+    "model": "FTO GPX",
+    "rarity": "Необычный",
+    "estimated_value": 1870000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 131,
+    "make": "Ford",
+    "model": "Mustang GT 1967",
+    "rarity": "Обычный",
+    "estimated_value": 1880000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 132,
+    "make": "Ford",
+    "model": "Mustang Boss 302",
+    "rarity": "Обычный",
+    "estimated_value": 1890000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 133,
+    "make": "Ford",
+    "model": "Mustang Shelby GT500",
+    "rarity": "Необычный",
+    "estimated_value": 1900000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 134,
+    "make": "Ford",
+    "model": "Mustang GT 2024",
+    "rarity": "Обычный",
+    "estimated_value": 1900000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 135,
+    "make": "Ford",
+    "model": "Focus RS Mk2",
+    "rarity": "Обычный",
+    "estimated_value": 1910000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 136,
+    "make": "Ford",
+    "model": "Focus RS Mk3",
+    "rarity": "Редкий",
+    "estimated_value": 1920000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 137,
+    "make": "Ford",
+    "model": "Escort RS Cosworth",
+    "rarity": "Обычный",
+    "estimated_value": 1930000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 138,
+    "make": "Ford",
+    "model": "GT 2005",
+    "rarity": "Обычный",
+    "estimated_value": 1930000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 139,
+    "make": "Ford",
+    "model": "GT 2017",
+    "rarity": "Необычный",
+    "estimated_value": 1940000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 140,
+    "make": "Ford",
+    "model": "F-150 Raptor",
+    "rarity": "Обычный",
+    "estimated_value": 1950000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 141,
+    "make": "Chevrolet",
+    "model": "Camaro SS 1969",
+    "rarity": "Обычный",
+    "estimated_value": 1960000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 142,
+    "make": "Chevrolet",
+    "model": "Camaro ZL1",
+    "rarity": "Необычный",
+    "estimated_value": 1970000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 143,
+    "make": "Chevrolet",
+    "model": "Corvette C6 Z06",
+    "rarity": "Обычный",
+    "estimated_value": 1970000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 144,
+    "make": "Chevrolet",
+    "model": "Corvette C7 ZR1",
+    "rarity": "Обычный",
+    "estimated_value": 1980000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 145,
+    "make": "Chevrolet",
+    "model": "Corvette C8 Z06",
+    "rarity": "Редкий",
+    "estimated_value": 1990000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 146,
+    "make": "Chevrolet",
+    "model": "Chevelle SS 454",
+    "rarity": "Легендарный",
+    "estimated_value": 2000000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 147,
+    "make": "Chevrolet",
+    "model": "Impala SS",
+    "rarity": "Обычный",
+    "estimated_value": 2010000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 148,
+    "make": "Chevrolet",
+    "model": "Bel Air 1957",
+    "rarity": "Необычный",
+    "estimated_value": 2010000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 149,
+    "make": "Chevrolet",
+    "model": "Tahoe Z71",
+    "rarity": "Обычный",
+    "estimated_value": 2020000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 150,
+    "make": "Chevrolet",
+    "model": "Silverado 1500",
+    "rarity": "Обычный",
+    "estimated_value": 2030000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 151,
+    "make": "Dodge",
+    "model": "Charger R/T 1969",
+    "rarity": "Необычный",
+    "estimated_value": 2040000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 152,
+    "make": "Dodge",
+    "model": "Challenger SRT Hellcat",
+    "rarity": "Обычный",
+    "estimated_value": 2050000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 153,
+    "make": "Dodge",
+    "model": "Challenger Demon 170",
+    "rarity": "Обычный",
+    "estimated_value": 2050000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 154,
+    "make": "Dodge",
+    "model": "Charger SRT Hellcat",
+    "rarity": "Редкий",
+    "estimated_value": 2060000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 155,
+    "make": "Dodge",
+    "model": "Viper GTS",
+    "rarity": "Обычный",
+    "estimated_value": 2070000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 156,
+    "make": "Dodge",
+    "model": "Viper ACR",
+    "rarity": "Обычный",
+    "estimated_value": 2080000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 157,
+    "make": "Dodge",
+    "model": "Durango SRT",
+    "rarity": "Необычный",
+    "estimated_value": 2090000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 158,
+    "make": "Dodge",
+    "model": "Ram 1500 TRX",
+    "rarity": "Обычный",
+    "estimated_value": 2090000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 159,
+    "make": "Dodge",
+    "model": "Charger Daytona",
+    "rarity": "Обычный",
+    "estimated_value": 2100000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 160,
+    "make": "Dodge",
+    "model": "Coronet Super Bee",
+    "rarity": "Необычный",
+    "estimated_value": 2110000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 161,
+    "make": "Jaguar",
+    "model": "E-Type Series 1",
+    "rarity": "Обычный",
+    "estimated_value": 2120000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 162,
+    "make": "Jaguar",
+    "model": "XJ220",
+    "rarity": "Обычный",
+    "estimated_value": 2120000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 163,
+    "make": "Jaguar",
+    "model": "XKR-S",
+    "rarity": "Редкий",
+    "estimated_value": 2130000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 164,
+    "make": "Jaguar",
+    "model": "F-Type R",
+    "rarity": "Обычный",
+    "estimated_value": 2140000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 165,
+    "make": "Jaguar",
+    "model": "F-Type SVR",
+    "rarity": "Обычный",
+    "estimated_value": 2150000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 166,
+    "make": "Jaguar",
+    "model": "XFR-S",
+    "rarity": "Необычный",
+    "estimated_value": 2160000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 167,
+    "make": "Jaguar",
+    "model": "XE SV Project 8",
+    "rarity": "Обычный",
+    "estimated_value": 2160000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 168,
+    "make": "Jaguar",
+    "model": "XJ Supersport",
+    "rarity": "Обычный",
+    "estimated_value": 2170000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 169,
+    "make": "Jaguar",
+    "model": "I-Pace",
+    "rarity": "Необычный",
+    "estimated_value": 2180000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 170,
+    "make": "Jaguar",
+    "model": "XK120",
+    "rarity": "Обычный",
+    "estimated_value": 2190000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 171,
+    "make": "Land Rover",
+    "model": "Defender 90",
+    "rarity": "Обычный",
+    "estimated_value": 2200000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 172,
+    "make": "Land Rover",
+    "model": "Defender 110",
+    "rarity": "Редкий",
+    "estimated_value": 2200000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 173,
+    "make": "Land Rover",
+    "model": "Defender Octa",
+    "rarity": "Обычный",
+    "estimated_value": 2210000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 174,
+    "make": "Land Rover",
+    "model": "Range Rover Sport SVR",
+    "rarity": "Обычный",
+    "estimated_value": 2220000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 175,
+    "make": "Land Rover",
+    "model": "Range Rover Autobiography",
+    "rarity": "Легендарный",
+    "estimated_value": 2230000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 176,
+    "make": "Land Rover",
+    "model": "Range Rover Velar",
+    "rarity": "Обычный",
+    "estimated_value": 2240000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 177,
+    "make": "Land Rover",
+    "model": "Discovery 4",
+    "rarity": "Обычный",
+    "estimated_value": 2240000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 178,
+    "make": "Land Rover",
+    "model": "Discovery 5",
+    "rarity": "Необычный",
+    "estimated_value": 2250000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 179,
+    "make": "Land Rover",
+    "model": "Freelander 2",
+    "rarity": "Обычный",
+    "estimated_value": 2260000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 180,
+    "make": "Land Rover",
+    "model": "Range Rover Classic",
+    "rarity": "Обычный",
+    "estimated_value": 2270000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 181,
+    "make": "Volvo",
+    "model": "850 T-5R",
+    "rarity": "Редкий",
+    "estimated_value": 2280000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 182,
+    "make": "Volvo",
+    "model": "V70 R",
+    "rarity": "Обычный",
+    "estimated_value": 2280000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 183,
+    "make": "Volvo",
+    "model": "S60 Polestar",
+    "rarity": "Обычный",
+    "estimated_value": 2290000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 184,
+    "make": "Volvo",
+    "model": "V60 Polestar",
+    "rarity": "Необычный",
+    "estimated_value": 2300000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 185,
+    "make": "Volvo",
+    "model": "S90 T8",
+    "rarity": "Обычный",
+    "estimated_value": 2310000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 186,
+    "make": "Volvo",
+    "model": "XC90 T8",
+    "rarity": "Обычный",
+    "estimated_value": 2320000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 187,
+    "make": "Volvo",
+    "model": "240 Turbo",
+    "rarity": "Необычный",
+    "estimated_value": 2320000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 188,
+    "make": "Volvo",
+    "model": "C30 T5",
+    "rarity": "Обычный",
+    "estimated_value": 2330000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 189,
+    "make": "Volvo",
+    "model": "940 Turbo",
+    "rarity": "Обычный",
+    "estimated_value": 2340000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 190,
+    "make": "Volvo",
+    "model": "EX30 Twin Motor",
+    "rarity": "Редкий",
+    "estimated_value": 2350000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 191,
+    "make": "Renault",
+    "model": "Clio V6",
+    "rarity": "Обычный",
+    "estimated_value": 2350000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 192,
+    "make": "Renault",
+    "model": "Clio RS 197",
+    "rarity": "Обычный",
+    "estimated_value": 2360000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 193,
+    "make": "Renault",
+    "model": "Megane RS 275",
+    "rarity": "Необычный",
+    "estimated_value": 2370000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 194,
+    "make": "Renault",
+    "model": "Megane RS Trophy-R",
+    "rarity": "Обычный",
+    "estimated_value": 2380000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 195,
+    "make": "Renault",
+    "model": "5 Turbo",
+    "rarity": "Обычный",
+    "estimated_value": 2390000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 196,
+    "make": "Renault",
+    "model": "Alpine A110",
+    "rarity": "Необычный",
+    "estimated_value": 2390000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 197,
+    "make": "Renault",
+    "model": "Safrane Biturbo",
+    "rarity": "Обычный",
+    "estimated_value": 2400000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 198,
+    "make": "Renault",
+    "model": "Sport Spider",
+    "rarity": "Обычный",
+    "estimated_value": 2410000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 199,
+    "make": "Renault",
+    "model": "Twingo RS",
+    "rarity": "Редкий",
+    "estimated_value": 2420000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 200,
+    "make": "Renault",
+    "model": "R.S.01",
+    "rarity": "Обычный",
+    "estimated_value": 2430000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 201,
+    "make": "Peugeot",
+    "model": "205 GTI",
+    "rarity": "Обычный",
+    "estimated_value": 2430000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 202,
+    "make": "Peugeot",
+    "model": "306 GTI-6",
+    "rarity": "Необычный",
+    "estimated_value": 2440000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 203,
+    "make": "Peugeot",
+    "model": "405 Mi16",
+    "rarity": "Обычный",
+    "estimated_value": 2450000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 204,
+    "make": "Peugeot",
+    "model": "406 Coupe V6",
+    "rarity": "Легендарный",
+    "estimated_value": 2460000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 205,
+    "make": "Peugeot",
+    "model": "206 RC",
+    "rarity": "Необычный",
+    "estimated_value": 2470000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 206,
+    "make": "Peugeot",
+    "model": "208 GTi",
+    "rarity": "Обычный",
+    "estimated_value": 2470000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 207,
+    "make": "Peugeot",
+    "model": "308 GTi",
+    "rarity": "Обычный",
+    "estimated_value": 2480000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 208,
+    "make": "Peugeot",
+    "model": "RCZ R",
+    "rarity": "Редкий",
+    "estimated_value": 2490000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 209,
+    "make": "Peugeot",
+    "model": "508 PSE",
+    "rarity": "Обычный",
+    "estimated_value": 2500000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 210,
+    "make": "Peugeot",
+    "model": "9X8",
+    "rarity": "Обычный",
+    "estimated_value": 2510000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 211,
+    "make": "Alfa Romeo",
+    "model": "Giulia Quadrifoglio",
+    "rarity": "Необычный",
+    "estimated_value": 2510000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 212,
+    "make": "Alfa Romeo",
+    "model": "Stelvio Quadrifoglio",
+    "rarity": "Обычный",
+    "estimated_value": 2520000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 213,
+    "make": "Alfa Romeo",
+    "model": "4C",
+    "rarity": "Обычный",
+    "estimated_value": 2530000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 214,
+    "make": "Alfa Romeo",
+    "model": "8C Competizione",
+    "rarity": "Необычный",
+    "estimated_value": 2540000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 215,
+    "make": "Alfa Romeo",
+    "model": "33 Stradale",
+    "rarity": "Обычный",
+    "estimated_value": 2540000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 216,
+    "make": "Alfa Romeo",
+    "model": "GTV6",
+    "rarity": "Обычный",
+    "estimated_value": 2550000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 217,
+    "make": "Alfa Romeo",
+    "model": "155 Q4",
+    "rarity": "Редкий",
+    "estimated_value": 2560000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 218,
+    "make": "Alfa Romeo",
+    "model": "147 GTA",
+    "rarity": "Обычный",
+    "estimated_value": 2570000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 219,
+    "make": "Alfa Romeo",
+    "model": "Brera V6",
+    "rarity": "Обычный",
+    "estimated_value": 2580000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 220,
+    "make": "Alfa Romeo",
+    "model": "Giulietta QV",
+    "rarity": "Необычный",
+    "estimated_value": 2580000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 221,
+    "make": "McLaren",
+    "model": "F1",
+    "rarity": "Обычный",
+    "estimated_value": 2590000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 222,
+    "make": "McLaren",
+    "model": "12C",
+    "rarity": "Обычный",
+    "estimated_value": 2600000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 223,
+    "make": "McLaren",
+    "model": "650S",
+    "rarity": "Необычный",
+    "estimated_value": 2610000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 224,
+    "make": "McLaren",
+    "model": "675LT",
+    "rarity": "Обычный",
+    "estimated_value": 2620000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 225,
+    "make": "McLaren",
+    "model": "720S",
+    "rarity": "Обычный",
+    "estimated_value": 2620000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 226,
+    "make": "McLaren",
+    "model": "765LT",
+    "rarity": "Редкий",
+    "estimated_value": 2630000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 227,
+    "make": "McLaren",
+    "model": "Artura",
+    "rarity": "Обычный",
+    "estimated_value": 2640000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 228,
+    "make": "McLaren",
+    "model": "P1",
+    "rarity": "Обычный",
+    "estimated_value": 2650000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 229,
+    "make": "McLaren",
+    "model": "Senna",
+    "rarity": "Необычный",
+    "estimated_value": 2660000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 230,
+    "make": "McLaren",
+    "model": "Speedtail",
+    "rarity": "Обычный",
+    "estimated_value": 2660000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 231,
+    "make": "Aston Martin",
+    "model": "DB5",
+    "rarity": "Обычный",
+    "estimated_value": 2670000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 232,
+    "make": "Aston Martin",
+    "model": "DB7 Vantage",
+    "rarity": "Необычный",
+    "estimated_value": 2680000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 233,
+    "make": "Aston Martin",
+    "model": "DB9",
+    "rarity": "Легендарный",
+    "estimated_value": 2690000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 234,
+    "make": "Aston Martin",
+    "model": "DBS Superleggera",
+    "rarity": "Обычный",
+    "estimated_value": 2700000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 235,
+    "make": "Aston Martin",
+    "model": "V8 Vantage",
+    "rarity": "Редкий",
+    "estimated_value": 2700000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 236,
+    "make": "Aston Martin",
+    "model": "V12 Vantage",
+    "rarity": "Обычный",
+    "estimated_value": 2710000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 237,
+    "make": "Aston Martin",
+    "model": "Vanquish",
+    "rarity": "Обычный",
+    "estimated_value": 2720000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 238,
+    "make": "Aston Martin",
+    "model": "Valkyrie",
+    "rarity": "Необычный",
+    "estimated_value": 2730000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 239,
+    "make": "Aston Martin",
+    "model": "One-77",
+    "rarity": "Обычный",
+    "estimated_value": 2730000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 240,
+    "make": "Aston Martin",
+    "model": "DBX707",
+    "rarity": "Обычный",
+    "estimated_value": 2740000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 241,
+    "make": "Tesla",
+    "model": "Roadster 2008",
+    "rarity": "Необычный",
+    "estimated_value": 2750000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 242,
+    "make": "Tesla",
+    "model": "Model S P85D",
+    "rarity": "Обычный",
+    "estimated_value": 2760000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 243,
+    "make": "Tesla",
+    "model": "Model S Plaid",
+    "rarity": "Обычный",
+    "estimated_value": 2770000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 244,
+    "make": "Tesla",
+    "model": "Model 3 Performance",
+    "rarity": "Редкий",
+    "estimated_value": 2770000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 245,
+    "make": "Tesla",
+    "model": "Model Y Performance",
+    "rarity": "Обычный",
+    "estimated_value": 2780000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 246,
+    "make": "Tesla",
+    "model": "Model X Plaid",
+    "rarity": "Обычный",
+    "estimated_value": 2790000,
+    "condition": "Хорошее"
+  },
+  {
+    "id": 247,
+    "make": "Tesla",
+    "model": "Cybertruck AWD",
+    "rarity": "Необычный",
+    "estimated_value": 2800000,
+    "condition": "Требует ремонта"
+  },
+  {
+    "id": 248,
+    "make": "Tesla",
+    "model": "Cybertruck Cyberbeast",
+    "rarity": "Обычный",
+    "estimated_value": 2810000,
+    "condition": "После ДТП"
+  },
+  {
+    "id": 249,
+    "make": "Tesla",
+    "model": "Model S 100D",
+    "rarity": "Обычный",
+    "estimated_value": 2810000,
+    "condition": "Отличное"
+  },
+  {
+    "id": 250,
+    "make": "Tesla",
+    "model": "Roadster 2.0",
+    "rarity": "Необычный",
+    "estimated_value": 2820000,
+    "condition": "Хорошее"
+  }
+]
