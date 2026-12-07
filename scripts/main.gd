@@ -11,6 +11,7 @@ var current_tab := "auction"
 var market_stock: Array = []
 var market_tick: Timer
 var parts := {"engine": 0, "body": 0, "suspension": 0, "electronics": 0}
+var catalog_photo_limit: int = 24
 
 var cars: Array = []
 var balance: int = 25000000
@@ -395,26 +396,54 @@ func _show_garage() -> void:
 	current_tab = "garage"
 	_clear_main()
 	main_column.add_child(_label("МОЙ ГАРАЖ", 22, TEXT))
-	main_column.add_child(_label("Автомобили, найденные в контейнерах", 13, MUTED))
+	main_column.add_child(_label("Ремонт, обслуживание и продажа автомобилей", 13, MUTED))
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	main_column.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
 	if garage.is_empty():
-		main_column.add_child(_label("Гараж пока пуст. Выиграйте первый контейнер на аукционе.", 16, MUTED))
-		return
-	for car in garage:
-		var card := _panel(main_column)
-		var row := HBoxContainer.new()
-		card.add_child(row)
-		var image := TextureRect.new()
-		image.texture = CAR_ART
-		image.custom_minimum_size = Vector2(190, 90)
-		image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
-		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		row.add_child(image)
-		_request_car_photo(car, image)
-		var details := VBoxContainer.new()
-		row.add_child(details)
-		details.add_child(_label(str(car.make) + " " + str(car.model), 18))
-		details.add_child(_label(str(car.rarity) + "  ·  " + str(car.condition), 12, MUTED))
-		details.add_child(_label("Оценка: " + _money(int(car.estimated_value)), 14, GREEN))
+		list.add_child(_label("Гараж пока пуст. Выиграйте контейнер или купите автомобиль на рынке.", 16, MUTED))
+	else:
+		for index in range(garage.size()):
+			var car: Dictionary = garage[index]
+			var card := _panel(list)
+			var row := HBoxContainer.new()
+			card.add_child(row)
+			var image := TextureRect.new()
+			image.texture = CAR_ART
+			image.custom_minimum_size = Vector2(150, 82)
+			image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+			image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			row.add_child(image)
+			_request_car_photo(car, image)
+			var details := VBoxContainer.new()
+			details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(details)
+			details.add_child(_label(str(car.get("make", "")) + " " + str(car.get("model", "")), 17))
+			details.add_child(_label(str(car.get("rarity", "")) + " · " + str(car.get("condition", "Хорошее")), 12, MUTED))
+			details.add_child(_label("Цена продажи: " + _money(_market_value(car)), 13, GREEN))
+			var actions := VBoxContainer.new()
+			row.add_child(actions)
+			var repair := Button.new()
+			repair.text = "ВОССТАНОВИТЬ"
+			repair.pressed.connect(_repair_car.bind(index))
+			actions.add_child(repair)
+			var sell := Button.new()
+			sell.text = "ПРОДАТЬ"
+			sell.pressed.connect(_sell_car.bind(index))
+			actions.add_child(sell)
+	var stock := _panel(list, PANEL_ALT)
+	var stock_box := VBoxContainer.new()
+	stock.add_child(stock_box)
+	stock_box.add_child(_label("СКЛАД ЗАПЧАСТЕЙ", 13, ACCENT))
+	for key in parts.keys():
+		stock_box.add_child(_label(str(key).to_upper() + ": " + str(parts[key]), 12, MUTED))
+	var buy_parts := Button.new()
+	buy_parts.text = "ЗАКУПИТЬ КОМПЛЕКТ ЗАПЧАСТЕЙ — 120 000 ₽"
+	buy_parts.pressed.connect(_buy_parts)
+	stock_box.add_child(buy_parts)
 
 func _show_catalog() -> void:
 	_clear_main()
@@ -441,7 +470,7 @@ func _show_catalog() -> void:
 		thumb.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 		thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		row.add_child(thumb)
-		if int(car.id) <= 24:
+		if int(car.id) <= catalog_photo_limit:
 			_request_car_photo(car, thumb)
 		row.add_child(_label(str(car.make) + "  " + str(car.model), 14, TEXT))
 		var fill := Control.new()
@@ -449,6 +478,14 @@ func _show_catalog() -> void:
 		row.add_child(fill)
 		row.add_child(_label(str(car.rarity), 12, ACCENT))
 		row.add_child(_label(_money(int(car.estimated_value)), 13, GREEN))
+	var more_photos := Button.new()
+	more_photos.text = "ЗАГРУЗИТЬ ЕЩЁ ФОТОГРАФИИ"
+	more_photos.pressed.connect(_load_more_catalog_photos)
+	main_column.add_child(more_photos)
+
+func _load_more_catalog_photos() -> void:
+	catalog_photo_limit = mini(catalog_photo_limit + 24, cars.size())
+	_show_catalog()
 
 func _show_photo_credits() -> void:
 	_clear_main()
