@@ -414,7 +414,8 @@ func _show_catalog() -> void:
 		thumb.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 		thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		row.add_child(thumb)
-		_request_car_photo(car, thumb)
+		if int(car.id) <= 24:
+			_request_car_photo(car, thumb)
 		row.add_child(_label(str(car.make) + "  " + str(car.model), 14, TEXT))
 		var fill := Control.new()
 		fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
