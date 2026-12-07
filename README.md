@@ -6,7 +6,11 @@
 - Russian-language dark auction interface.
 - Single-player auctions against five AI bidder profiles.
 - Timed bidding, configurable bid increment, wallet and win/loss flow.
-- Garage for discovered vehicles.
+- Scrollable garage with vehicle resale and condition-based valuations.
+- Repair system with purchasable engine, body, suspension and electronics parts.
+- Dealer market with bot-owned listings and fluctuating prices.
+- JSON save/load for balance, garage, spare parts and current dealer listings.
+- Progressive catalogue photo loading in batches; each successful photo keeps its author and licence metadata.
 - Catalog containing 250 real-world make/model names across 25 manufacturers.
 - Original vector illustration for the shipping container.
 - Model-specific photo lookup for all catalog entries through CarAPI, which sources photographs from Wikimedia Commons.
