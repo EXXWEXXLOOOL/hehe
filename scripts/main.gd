@@ -579,6 +579,12 @@ func _init_market() -> void:
 func _update_market_prices() -> void:
 	for car in market_stock:
 		car["estimated_value"] = maxi(50000, int(float(car.get("estimated_value", 50000)) * randf_range(0.91, 1.12)))
+	while market_stock.size() < 8 and not cars.is_empty():
+		var listing: Dictionary = cars[randi_range(0, cars.size() - 1)].duplicate(true)
+		listing["seller"] = bot_names[randi_range(0, bot_names.size() - 1)]
+		listing["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП"][randi_range(0, 3)]
+		listing["estimated_value"] = int(float(listing.get("estimated_value", 1000000)) * randf_range(0.65, 1.2))
+		market_stock.append(listing)
 	if current_tab == "market":
 		_show_market()
 	_save_game()
