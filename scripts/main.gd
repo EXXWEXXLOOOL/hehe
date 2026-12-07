@@ -37,12 +37,12 @@ var main_column: VBoxContainer
 var bid_button: Button
 var timer: Timer
 
-const BG := Color("#101519")
-const PANEL := Color("#1a2228")
-const PANEL_ALT := Color("#202b32")
+const BG := Color("#0d1216")
+const PANEL := Color("#171f25")
+const PANEL_ALT := Color("#222d34")
 const TEXT := Color("#edf1f3")
 const MUTED := Color("#91a0a9")
-const ACCENT := Color("#c58a45")
+const ACCENT := Color("#c99a5b")
 const GREEN := Color("#4ca77a")
 const RED := Color("#c56b62")
 
@@ -70,19 +70,19 @@ func _build_interface() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var header := PanelContainer.new()
-	header.custom_minimum_size.y = 76
+	header.custom_minimum_size.y = 82
 	header.add_theme_stylebox_override("panel", _style(PANEL, Color("#29343b"), 0, 0))
 	root.add_child(header)
 	var head_row := HBoxContainer.new()
 	head_row.add_theme_constant_override("separation", 24)
 	header.add_child(head_row)
 	var brand := Label.new()
-	brand.text = "CONTAINER  /  WARS"
-	brand.add_theme_font_size_override("font_size", 22)
+	brand.text = "CONTAINER WARS"
+	brand.add_theme_font_size_override("font_size", 24)
 	brand.add_theme_color_override("font_color", TEXT)
 	head_row.add_child(brand)
 	var sub := Label.new()
-	sub.text = "АУКЦИОННЫЙ ДОМ"
+	sub.text = "АВТОМОБИЛЬНЫЕ АУКЦИОНЫ"
 	sub.add_theme_font_size_override("font_size", 11)
 	sub.add_theme_color_override("font_color", MUTED)
 	head_row.add_child(sub)
@@ -99,7 +99,7 @@ func _build_interface() -> void:
 	head_row.add_child(balance_label)
 
 	var nav := HBoxContainer.new()
-	nav.custom_minimum_size.y = 48
+	nav.custom_minimum_size.y = 54
 	nav.add_theme_constant_override("separation", 8)
 	nav.add_theme_stylebox_override("panel", _style(Color("#151c21"), Color.TRANSPARENT, 0, 0))
 	root.add_child(nav)
@@ -111,7 +111,7 @@ func _build_interface() -> void:
 	main_column = VBoxContainer.new()
 	main_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	main_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	main_column.add_theme_constant_override("separation", 14)
+	main_column.add_theme_constant_override("separation", 18)
 	main_column.add_theme_stylebox_override("panel", _style(BG, Color.TRANSPARENT, 0, 0))
 	root.add_child(main_column)
 
@@ -157,7 +157,7 @@ func _clear_main() -> void:
 
 func _show_auction() -> void:
 	_clear_main()
-	var title := _label("ТЕКУЩИЙ ЛОТ", 12, MUTED)
+	var title := _label("АУКЦИОН  /  ТЕКУЩИЙ ЛОТ", 12, MUTED)
 	main_column.add_child(title)
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -166,28 +166,28 @@ func _show_auction() -> void:
 
 	var art_panel := _panel(row)
 	art_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	art_panel.size_flags_stretch_ratio = 1.35
+	art_panel.size_flags_stretch_ratio = 1.45
 	var art_col := VBoxContainer.new()
 	art_col.add_theme_constant_override("separation", 12)
 	art_panel.add_child(art_col)
 	var image := TextureRect.new()
 	image.texture = CONTAINER_ART
-	image.custom_minimum_size = Vector2(460, 245)
+	image.custom_minimum_size = Vector2(500, 280)
 	image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art_col.add_child(image)
-	art_col.add_child(_label("КОНТЕЙНЕР №" + str(randi_range(1040, 9800)), 12, MUTED))
-	art_col.add_child(_label("Содержимое не раскрывается до завершения торгов", 14, TEXT))
+	art_col.add_child(_label("ЛОТ №" + str(randi_range(1040, 9800)) + "     /     ЗАКРЫТЫЙ КОНТЕЙНЕР", 12, ACCENT))
+	art_col.add_child(_label("Содержимое лота неизвестно. Осмотр запрещён до закрытия торгов.", 13, MUTED))
 
 	var info_panel := _panel(row)
 	info_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var info := VBoxContainer.new()
 	info.add_theme_constant_override("separation", 14)
 	info_panel.add_child(info)
-	info.add_child(_label("ТЕКУЩАЯ СТАВКА", 12, MUTED))
-	bid_label = _label(_money(current_bid), 34, ACCENT)
+	info.add_child(_label("ТЕКУЩАЯ СТАВКА", 11, MUTED))
+	bid_label = _label(_money(current_bid), 36, ACCENT)
 	info.add_child(bid_label)
-	timer_label = _label("00:30", 26, TEXT)
+	timer_label = _label("00:30", 30, TEXT)
 	info.add_child(timer_label)
 	status_label = _label("Ожидание ставок", 13, MUTED)
 	info.add_child(status_label)
@@ -195,7 +195,7 @@ func _show_auction() -> void:
 	info.add_child(separator)
 	info.add_child(_label("НАЧАЛЬНАЯ СТАВКА     " + _money(1000000), 12, MUTED))
 	info.add_child(_label("МИНИМАЛЬНЫЙ ШАГ      " + _money(bid_step), 12, MUTED))
-	info.add_child(_label("УЧАСТНИКИ             5 ботов", 12, MUTED))
+	info.add_child(_label("УЧАСТНИКИ             5 ДИЛЕРОВ", 12, MUTED))
 	var controls := HBoxContainer.new()
 	info.add_child(controls)
 	var minus := Button.new()
@@ -218,10 +218,10 @@ func _show_auction() -> void:
 	info.add_child(bid_button)
 
 	var log_panel := _panel(main_column, Color("#151d22"))
-	log_panel.custom_minimum_size.y = 105
+	log_panel.custom_minimum_size.y = 118
 	var log_box := VBoxContainer.new()
 	log_panel.add_child(log_box)
-	log_box.add_child(_label("ХОД ТОРГОВ", 11, MUTED))
+	log_box.add_child(_label("ИСТОРИЯ ТОРГОВ", 11, MUTED))
 	log_label = RichTextLabel.new()
 	log_label.bbcode_enabled = true
 	log_label.fit_content = true
