@@ -108,11 +108,13 @@ func _build_interface() -> void:
 	balance_label.add_theme_color_override("font_color", GREEN)
 	head_row.add_child(balance_label)
 
+	var nav_frame := PanelContainer.new()
+	nav_frame.custom_minimum_size.y = 54
+	nav_frame.add_theme_stylebox_override("panel", _style(Color("#151c21"), Color.TRANSPARENT, 0, 0))
+	root.add_child(nav_frame)
 	var nav := HBoxContainer.new()
-	nav.custom_minimum_size.y = 54
 	nav.add_theme_constant_override("separation", 8)
-	nav.add_theme_stylebox_override("panel", _style(Color("#151c21"), Color.TRANSPARENT, 0, 0))
-	root.add_child(nav)
+	nav_frame.add_child(nav)
 	_add_nav_button(nav, "АУКЦИОН", true, _show_auction)
 	_add_nav_button(nav, "ГАРАЖ", false, _show_garage)
 	_add_nav_button(nav, "АВТОРЫНОК", false, _show_market)
@@ -123,8 +125,12 @@ func _build_interface() -> void:
 	main_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	main_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	main_column.add_theme_constant_override("separation", 18)
-	main_column.add_theme_stylebox_override("panel", _style(BG, Color.TRANSPARENT, 0, 0))
-	root.add_child(main_column)
+	var content_frame := PanelContainer.new()
+	content_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content_frame.add_theme_stylebox_override("panel", _style(BG, Color.TRANSPARENT, 0, 0))
+	root.add_child(content_frame)
+	content_frame.add_child(main_column)
 
 func _add_nav_button(parent: HBoxContainer, caption: String, selected: bool, action: Callable) -> void:
 	var button := Button.new()
