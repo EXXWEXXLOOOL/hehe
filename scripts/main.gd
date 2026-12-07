@@ -6,6 +6,11 @@ const CAR_ART := preload("res://assets/car.svg")
 const PHOTO_SERVICE_SCRIPT := preload("res://scripts/car_photo_service.gd")
 var photo_service: Node
 var photo_targets: Dictionary = {}
+var current_lot_number: int = 0
+var current_tab := "auction"
+var market_stock: Array = []
+var market_tick: Timer
+var parts := {"engine": 0, "body": 0, "suspension": 0, "electronics": 0}
 
 var cars: Array = []
 var balance: int = 25000000
@@ -48,6 +53,8 @@ const RED := Color("#c56b62")
 
 func _ready() -> void:
 	_load_cars()
+	_load_game()
+	_init_market()
 	photo_service = PHOTO_SERVICE_SCRIPT.new()
 	add_child(photo_service)
 	photo_service.photo_ready.connect(_on_car_photo_ready)
@@ -105,6 +112,7 @@ func _build_interface() -> void:
 	root.add_child(nav)
 	_add_nav_button(nav, "АУКЦИОН", true, _show_auction)
 	_add_nav_button(nav, "ГАРАЖ", false, _show_garage)
+	_add_nav_button(nav, "АВТОРЫНОК", false, _show_market)
 	_add_nav_button(nav, "КАТАЛОГ  ·  250+", false, _show_catalog)
 	_add_nav_button(nav, "ИСТОЧНИКИ ФОТО", false, _show_photo_credits)
 
@@ -156,6 +164,7 @@ func _clear_main() -> void:
 		child.queue_free()
 
 func _show_auction() -> void:
+	current_tab = "auction"
 	_clear_main()
 	var title := _label("АУКЦИОН  /  ТЕКУЩИЙ ЛОТ", 12, MUTED)
 	main_column.add_child(title)
@@ -176,7 +185,7 @@ func _show_auction() -> void:
 	image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art_col.add_child(image)
-	art_col.add_child(_label("ЛОТ №" + str(randi_range(1040, 9800)) + "     /     ЗАКРЫТЫЙ КОНТЕЙНЕР", 12, ACCENT))
+	art_col.add_child(_label("ЛОТ №" + str(current_lot_number) + "     /     ЗАКРЫТЫЙ КОНТЕЙНЕР", 12, ACCENT))
 	art_col.add_child(_label("Содержимое лота неизвестно. Осмотр запрещён до закрытия торгов.", 13, MUTED))
 
 	var info_panel := _panel(row)
@@ -235,6 +244,7 @@ func _show_auction() -> void:
 func _new_auction() -> void:
 	current_bid = 1000000
 	bid_step = 100000
+	current_lot_number = randi_range(1040, 9800)
 	time_left = auction_time
 	auction_active = true
 	auction_finished = false
@@ -250,6 +260,7 @@ func _new_auction() -> void:
 	timer.start()
 	if main_column.get_child_count() > 0:
 		_show_auction()
+	_save_game()
 
 func _on_tick() -> void:
 	if not auction_active:
@@ -292,8 +303,9 @@ func _player_bid() -> void:
 	active_bot = "Вы"
 	time_left = minf(time_left + 4.0, 30.0)
 	event_log.append("Ваша ставка — " + _money(current_bid))
-	status_label.text = "Ваша ставка принята"
-	status_label.add_theme_color_override("font_color", GREEN)
+	if is_instance_valid(status_label):
+		status_label.text = "Ваша ставка принята"
+		status_label.add_theme_color_override("font_color", GREEN)
 	_update_log()
 	_refresh_labels()
 
@@ -306,22 +318,32 @@ func _finish_auction() -> void:
 	timer.stop()
 	if player_is_leading and balance >= current_bid:
 		balance -= current_bid
+		if cars.is_empty():
+			event_log.append("Каталог автомобилей пуст. Награда не выдана.")
+			_save_game()
+			return
 		var found: Dictionary = cars[randi_range(0, cars.size() - 1)]
 		current_car = found.duplicate()
 		garage.append(current_car)
 		event_log.append("Вы выиграли контейнер за " + _money(current_bid))
 		event_log.append("НАЙДЕНО: " + str(found.make) + " " + str(found.model))
-		status_label.text = "КОНТЕЙНЕР ВАШ. ВНУТРИ АВТОМОБИЛЬ."
-		status_label.add_theme_color_override("font_color", GREEN)
+		if is_instance_valid(status_label):
+			status_label.text = "КОНТЕЙНЕР ВАШ. ВНУТРИ АВТОМОБИЛЬ."
+			status_label.add_theme_color_override("font_color", GREEN)
 	else:
 		event_log.append("Контейнер выиграл " + (active_bot if active_bot != "" else "другой участник"))
-		status_label.text = "АУКЦИОН ЗАВЕРШЁН. ВЫ НЕ ВЫИГРАЛИ."
-		status_label.add_theme_color_override("font_color", RED)
+		if is_instance_valid(status_label):
+			status_label.text = "АУКЦИОН ЗАВЕРШЁН. ВЫ НЕ ВЫИГРАЛИ."
+			status_label.add_theme_color_override("font_color", RED)
 	_update_log()
 	_refresh_labels()
-	bid_button.text = "ОТКРЫТЬ СЛЕДУЮЩИЙ АУКЦИОН"
-	bid_button.pressed.disconnect(_player_bid)
-	bid_button.pressed.connect(_new_auction)
+	if is_instance_valid(bid_button):
+		bid_button.text = "ОТКРЫТЬ СЛЕДУЮЩИЙ АУКЦИОН"
+		if bid_button.pressed.is_connected(_player_bid):
+			bid_button.pressed.disconnect(_player_bid)
+		if not bid_button.pressed.is_connected(_new_auction):
+			bid_button.pressed.connect(_new_auction)
+	_save_game()
 
 func _refresh_labels() -> void:
 	if is_instance_valid(balance_label):
@@ -353,19 +375,24 @@ func _money(value: int) -> String:
 
 func _on_car_photo_ready(car_id: int, texture: Texture2D, _attribution: String, _license_name: String) -> void:
 	if photo_targets.has(car_id):
-		var target = photo_targets[car_id]
-		if is_instance_valid(target):
-			target.texture = texture
-	photo_targets.erase(car_id)
+		var targets: Array = photo_targets[car_id]
+		for target in targets:
+			if is_instance_valid(target):
+				target.texture = texture
+		photo_targets.erase(car_id)
 
 func _request_car_photo(car: Dictionary, target: TextureRect) -> void:
 	var car_id := int(car.get("id", -1))
 	if car_id < 0:
 		return
-	photo_targets[car_id] = target
+	if not photo_targets.has(car_id):
+		photo_targets[car_id] = []
+	if not photo_targets[car_id].has(target):
+		photo_targets[car_id].append(target)
 	photo_service.request_photo(car)
 
 func _show_garage() -> void:
+	current_tab = "garage"
 	_clear_main()
 	main_column.add_child(_label("МОЙ ГАРАЖ", 22, TEXT))
 	main_column.add_child(_label("Автомобили, найденные в контейнерах", 13, MUTED))
