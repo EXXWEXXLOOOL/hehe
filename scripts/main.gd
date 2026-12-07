@@ -224,7 +224,11 @@ func _show_auction() -> void:
 	bid_button.add_theme_color_override("font_color", Color.WHITE)
 	bid_button.add_theme_stylebox_override("normal", _style(ACCENT, ACCENT, 1, 7))
 	bid_button.add_theme_stylebox_override("hover", _style(Color("#d49a55"), ACCENT, 1, 7))
-	bid_button.pressed.connect(_player_bid)
+	if auction_active:
+		bid_button.pressed.connect(_player_bid)
+	else:
+		bid_button.text = "ОТКРЫТЬ СЛЕДУЮЩИЙ АУКЦИОН"
+		bid_button.pressed.connect(_new_auction)
 	info.add_child(bid_button)
 
 	var log_panel := _panel(main_column, Color("#151d22"))
@@ -318,11 +322,13 @@ func _finish_auction() -> void:
 	auction_active = false
 	timer.stop()
 	if player_is_leading and balance >= current_bid:
-		balance -= current_bid
 		if cars.is_empty():
 			event_log.append("Каталог автомобилей пуст. Награда не выдана.")
+			if is_instance_valid(status_label):
+				status_label.text = "КАТАЛОГ НЕДОСТУПЕН"
 			_save_game()
 			return
+		balance -= current_bid
 		var found: Dictionary = cars[randi_range(0, cars.size() - 1)]
 		current_car = found.duplicate()
 		garage.append(current_car)
