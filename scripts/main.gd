@@ -169,7 +169,7 @@ func _show_auction() -> void:
 	_clear_main()
 	var title := _label("АУКЦИОН  /  ТЕКУЩИЙ ЛОТ", 12, MUTED)
 	main_column.add_child(title)
-	var row := HBoxContainer.new()
+	var row: BoxContainer = VBoxContainer.new() if get_viewport_rect().size.x < 900.0 else HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation", 18)
 	main_column.add_child(row)
@@ -182,7 +182,7 @@ func _show_auction() -> void:
 	art_panel.add_child(art_col)
 	var image := TextureRect.new()
 	image.texture = CONTAINER_ART
-	image.custom_minimum_size = Vector2(500, 280)
+	image.custom_minimum_size = Vector2(minf(500.0, get_viewport_rect().size.x - 56.0), 220.0)
 	image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art_col.add_child(image)
