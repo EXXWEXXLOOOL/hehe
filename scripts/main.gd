@@ -3,6 +3,9 @@ extends Control
 const CARS_PATH := "res://data/cars.json"
 const CONTAINER_ART := preload("res://assets/container.svg")
 const CAR_ART := preload("res://assets/car.svg")
+const PHOTO_SERVICE_SCRIPT := preload("res://scripts/car_photo_service.gd")
+var photo_service: Node
+var photo_targets: Dictionary = {}
 
 var cars: Array = []
 var balance: int = 25000000
@@ -45,6 +48,9 @@ const RED := Color("#c56b62")
 
 func _ready() -> void:
 	_load_cars()
+	photo_service = PHOTO_SERVICE_SCRIPT.new()
+	add_child(photo_service)
+	photo_service.photo_ready.connect(_on_car_photo_ready)
 	_build_interface()
 	_show_auction()
 	_new_auction()
@@ -344,6 +350,20 @@ func _money(value: int) -> String:
 			result += " "
 	return result + " ₽"
 
+func _on_car_photo_ready(car_id: int, texture: Texture2D, _attribution: String, _license_name: String) -> void:
+	if photo_targets.has(car_id):
+		var target = photo_targets[car_id]
+		if is_instance_valid(target):
+			target.texture = texture
+	photo_targets.erase(car_id)
+
+func _request_car_photo(car: Dictionary, target: TextureRect) -> void:
+	var car_id := int(car.get("id", -1))
+	if car_id < 0:
+		return
+	photo_targets[car_id] = target
+	photo_service.request_photo(car)
+
 func _show_garage() -> void:
 	_clear_main()
 	main_column.add_child(_label("МОЙ ГАРАЖ", 22, TEXT))
@@ -361,6 +381,7 @@ func _show_garage() -> void:
 		image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		row.add_child(image)
+		_request_car_photo(car, image)
 		var details := VBoxContainer.new()
 		row.add_child(details)
 		details.add_child(_label(str(car.make) + " " + str(car.model), 18))
@@ -385,6 +406,13 @@ func _show_catalog() -> void:
 		var spacer := Control.new()
 		spacer.custom_minimum_size.x = 14
 		row.add_child(spacer)
+		var thumb := TextureRect.new()
+		thumb.texture = CAR_ART
+		thumb.custom_minimum_size = Vector2(88, 52)
+		thumb.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+		thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(thumb)
+		_request_car_photo(car, thumb)
 		row.add_child(_label(str(car.make) + "  " + str(car.model), 14, TEXT))
 		var fill := Control.new()
 		fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
