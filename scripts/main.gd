@@ -485,3 +485,148 @@ func _show_photo_credits() -> void:
 	directory.list_dir_end()
 	if count == 0:
 		list.add_child(_label("Пока нет загруженных фотографий с подтверждёнными метаданными лицензии.", 14, MUTED))
+
+
+func _init_market() -> void:
+	if market_stock.is_empty():
+		for i in range(8):
+			if cars.is_empty():
+				break
+			var car: Dictionary = cars[randi_range(0, cars.size() - 1)].duplicate(true)
+			car["seller"] = bot_names[i % bot_names.size()]
+			car["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП"][randi_range(0, 3)]
+			car["estimated_value"] = int(float(car.get("estimated_value", 1000000)) * randf_range(0.65, 1.2))
+			market_stock.append(car)
+	if market_tick == null:
+		market_tick = Timer.new()
+		market_tick.wait_time = 60.0
+		market_tick.timeout.connect(_update_market_prices)
+		add_child(market_tick)
+	market_tick.start()
+
+func _update_market_prices() -> void:
+	for car in market_stock:
+		car["estimated_value"] = maxi(50000, int(float(car.get("estimated_value", 50000)) * randf_range(0.91, 1.12)))
+	if current_tab == "market":
+		_show_market()
+	_save_game()
+
+func _show_market() -> void:
+	current_tab = "market"
+	_clear_main()
+	main_column.add_child(_label("АВТОРЫНОК", 22, TEXT))
+	main_column.add_child(_label("Котировки обновляются каждую минуту. Покупайте у дилеров и ищите недооценённые автомобили.", 13, MUTED))
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	main_column.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	for index in range(market_stock.size()):
+		var car: Dictionary = market_stock[index]
+		var card := _panel(list)
+		var row := HBoxContainer.new()
+		card.add_child(row)
+		var details := VBoxContainer.new()
+		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(details)
+		details.add_child(_label(str(car.get("seller", "Дилер")) + " / " + str(car.get("make", "")) + " " + str(car.get("model", "")), 15))
+		details.add_child(_label("Состояние: " + str(car.get("condition", "Хорошее")), 12, MUTED))
+		details.add_child(_label("Цена: " + _money(_market_value(car)), 14, GREEN))
+		var buy := Button.new()
+		buy.text = "КУПИТЬ"
+		buy.pressed.connect(_buy_market_car.bind(index))
+		row.add_child(buy)
+	if market_stock.is_empty():
+		list.add_child(_label("Все предложения разобраны. Новые дилеры появятся после обновления рынка.", 14, MUTED))
+
+func _market_value(car: Dictionary) -> int:
+	var value := int(car.get("estimated_value", 0))
+	var condition := str(car.get("condition", "Хорошее"))
+	if condition == "После ДТП":
+		value = int(value * 0.48)
+	elif condition == "Требует ремонта":
+		value = int(value * 0.68)
+	elif condition == "Хорошее":
+		value = int(value * 0.88)
+	return maxi(0, value)
+
+func _buy_market_car(index: int) -> void:
+	if index < 0 or index >= market_stock.size():
+		return
+	var car: Dictionary = market_stock[index]
+	var price := _market_value(car)
+	if balance < price:
+		return
+	balance -= price
+	var bought := car.duplicate(true)
+	bought.erase("seller")
+	garage.append(bought)
+	market_stock.remove_at(index)
+	_save_game()
+	_show_market()
+	_refresh_labels()
+
+func _sell_car(index: int) -> void:
+	if index < 0 or index >= garage.size():
+		return
+	var car: Dictionary = garage[index]
+	balance += int(float(_market_value(car)) * randf_range(0.92, 1.08))
+	garage.remove_at(index)
+	_save_game()
+	_show_garage()
+	_refresh_labels()
+
+func _buy_parts() -> void:
+	if balance < 120000:
+		return
+	balance -= 120000
+	for key in parts.keys():
+		parts[key] = int(parts[key]) + 1
+	_save_game()
+	_show_garage()
+	_refresh_labels()
+
+func _repair_car(index: int) -> void:
+	if index < 0 or index >= garage.size():
+		return
+	var car: Dictionary = garage[index]
+	var condition := str(car.get("condition", "Хорошее"))
+	if condition == "Отличное":
+		return
+	var part := "body" if condition == "После ДТП" else ("engine" if condition == "Требует ремонта" else "suspension")
+	if int(parts.get(part, 0)) <= 0:
+		return
+	parts[part] = int(parts[part]) - 1
+	car["condition"] = "Хорошее" if condition != "Хорошее" else "Отличное"
+	car["estimated_value"] = int(float(car.get("estimated_value", 50000)) * 1.18)
+	garage[index] = car
+	_save_game()
+	_show_garage()
+
+func _save_game() -> void:
+	var file := FileAccess.open("user://save.json", FileAccess.WRITE)
+	if file:
+		file.store_string(JSON.stringify({"version": 1, "balance": balance, "garage": garage, "parts": parts, "market_stock": market_stock}))
+
+func _load_game() -> void:
+	if not FileAccess.file_exists("user://save.json"):
+		return
+	var file := FileAccess.open("user://save.json", FileAccess.READ)
+	if file == null:
+		return
+	var data = JSON.parse_string(file.get_as_text())
+	if not data is Dictionary:
+		return
+	balance = int(data.get("balance", balance))
+	var saved_garage = data.get("garage", [])
+	if saved_garage is Array:
+		garage = saved_garage
+	var saved_parts = data.get("parts", {})
+	if saved_parts is Dictionary:
+		for key in parts.keys():
+			parts[key] = int(saved_parts.get(key, 0))
+	var saved_market = data.get("market_stock", [])
+	if saved_market is Array:
+		market_stock = saved_market
+
