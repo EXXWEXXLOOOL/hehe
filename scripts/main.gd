@@ -45,6 +45,7 @@ const RED := Color("#c56b62")
 func _ready() -> void:
 	_load_cars()
 	_build_interface()
+	_show_auction()
 	_new_auction()
 
 func _load_cars() -> void:
