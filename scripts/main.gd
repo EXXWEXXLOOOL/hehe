@@ -1,0 +1,387 @@
+extends Control
+
+const CARS_PATH := "res://data/cars.json"
+const CONTAINER_ART := preload("res://assets/container.svg")
+const CAR_ART := preload("res://assets/car.svg")
+
+var cars: Array = []
+var balance: int = 25000000
+var current_bid: int = 1000000
+var bid_step: int = 100000
+var auction_time: float = 30.0
+var time_left: float = 30.0
+var auction_active := false
+var auction_finished := false
+var garage: Array = []
+var current_car: Dictionary = {}
+var bot_names := ["Алексей", "Марк", "Виктор", "Денис", "Игорь"]
+var bot_profiles := [
+	{"style":"Осторожный","factor":1.12,"chance":0.48},
+	{"style":"Агрессивный","factor":1.65,"chance":0.88},
+	{"style":"Коллекционер","factor":1.9,"chance":0.72},
+	{"style":"Случайный","factor":1.45,"chance":0.62},
+	{"style":"Состоятельный","factor":2.4,"chance":0.82}
+]
+var active_bot := ""
+var event_log: Array[String] = []
+var timer_label: Label
+var bid_label: Label
+var balance_label: Label
+var log_label: RichTextLabel
+var status_label: Label
+var main_column: VBoxContainer
+var bid_button: Button
+var timer: Timer
+
+const BG := Color("#101519")
+const PANEL := Color("#1a2228")
+const PANEL_ALT := Color("#202b32")
+const TEXT := Color("#edf1f3")
+const MUTED := Color("#91a0a9")
+const ACCENT := Color("#c58a45")
+const GREEN := Color("#4ca77a")
+const RED := Color("#c56b62")
+
+func _ready() -> void:
+	_load_cars()
+	_build_interface()
+	_new_auction()
+
+func _load_cars() -> void:
+	var file := FileAccess.open(CARS_PATH, FileAccess.READ)
+	if file:
+		var parsed = JSON.parse_string(file.get_as_text())
+		if parsed is Array:
+			cars = parsed
+
+func _build_interface() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 0)
+	add_child(root)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var header := PanelContainer.new()
+	header.custom_minimum_size.y = 76
+	header.add_theme_stylebox_override("panel", _style(PANEL, Color("#29343b"), 0, 0))
+	root.add_child(header)
+	var head_row := HBoxContainer.new()
+	head_row.add_theme_constant_override("separation", 24)
+	header.add_child(head_row)
+	var brand := Label.new()
+	brand.text = "CONTAINER  /  WARS"
+	brand.add_theme_font_size_override("font_size", 22)
+	brand.add_theme_color_override("font_color", TEXT)
+	head_row.add_child(brand)
+	var sub := Label.new()
+	sub.text = "АУКЦИОННЫЙ ДОМ"
+	sub.add_theme_font_size_override("font_size", 11)
+	sub.add_theme_color_override("font_color", MUTED)
+	head_row.add_child(sub)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head_row.add_child(spacer)
+	var money_caption := Label.new()
+	money_caption.text = "БАЛАНС"
+	money_caption.add_theme_color_override("font_color", MUTED)
+	head_row.add_child(money_caption)
+	balance_label = Label.new()
+	balance_label.add_theme_font_size_override("font_size", 21)
+	balance_label.add_theme_color_override("font_color", GREEN)
+	head_row.add_child(balance_label)
+
+	var nav := HBoxContainer.new()
+	nav.custom_minimum_size.y = 48
+	nav.add_theme_constant_override("separation", 8)
+	nav.add_theme_stylebox_override("panel", _style(Color("#151c21"), Color.TRANSPARENT, 0, 0))
+	root.add_child(nav)
+	_add_nav_button(nav, "АУКЦИОН", true, _show_auction)
+	_add_nav_button(nav, "ГАРАЖ", false, _show_garage)
+	_add_nav_button(nav, "КАТАЛОГ  ·  250+", false, _show_catalog)
+
+	main_column = VBoxContainer.new()
+	main_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	main_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	main_column.add_theme_constant_override("separation", 14)
+	main_column.add_theme_stylebox_override("panel", _style(BG, Color.TRANSPARENT, 0, 0))
+	root.add_child(main_column)
+
+func _add_nav_button(parent: HBoxContainer, caption: String, selected: bool, action: Callable) -> void:
+	var button := Button.new()
+	button.text = caption
+	button.custom_minimum_size = Vector2(150, 42)
+	button.add_theme_font_size_override("font_size", 12)
+	button.add_theme_color_override("font_color", ACCENT if selected else MUTED)
+	button.add_theme_stylebox_override("normal", _style(PANEL_ALT if selected else Color.TRANSPARENT, Color.TRANSPARENT, 0, 6))
+	button.add_theme_stylebox_override("hover", _style(PANEL_ALT, Color.TRANSPARENT, 0, 6))
+	button.pressed.connect(action)
+	parent.add_child(button)
+
+func _style(color: Color, border: Color, border_width: int, radius: int) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = color
+	box.border_color = border
+	box.set_border_width_all(border_width)
+	box.set_corner_radius_all(radius)
+	box.content_margin_left = 18
+	box.content_margin_right = 18
+	box.content_margin_top = 12
+	box.content_margin_bottom = 12
+	return box
+
+func _label(text_value: String, size: int = 14, color: Color = TEXT) -> Label:
+	var label := Label.new()
+	label.text = text_value
+	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_color_override("font_color", color)
+	return label
+
+func _panel(parent: Control, color: Color = PANEL) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", _style(color, Color("#2a373f"), 1, 10))
+	parent.add_child(panel)
+	return panel
+
+func _clear_main() -> void:
+	for child in main_column.get_children():
+		child.queue_free()
+
+func _show_auction() -> void:
+	_clear_main()
+	var title := _label("ТЕКУЩИЙ ЛОТ", 12, MUTED)
+	main_column.add_child(title)
+	var row := HBoxContainer.new()
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	row.add_theme_constant_override("separation", 18)
+	main_column.add_child(row)
+
+	var art_panel := _panel(row)
+	art_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	art_panel.size_flags_stretch_ratio = 1.35
+	var art_col := VBoxContainer.new()
+	art_col.add_theme_constant_override("separation", 12)
+	art_panel.add_child(art_col)
+	var image := TextureRect.new()
+	image.texture = CONTAINER_ART
+	image.custom_minimum_size = Vector2(460, 245)
+	image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art_col.add_child(image)
+	art_col.add_child(_label("КОНТЕЙНЕР №" + str(randi_range(1040, 9800)), 12, MUTED))
+	art_col.add_child(_label("Содержимое не раскрывается до завершения торгов", 14, TEXT))
+
+	var info_panel := _panel(row)
+	info_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var info := VBoxContainer.new()
+	info.add_theme_constant_override("separation", 14)
+	info_panel.add_child(info)
+	info.add_child(_label("ТЕКУЩАЯ СТАВКА", 12, MUTED))
+	bid_label = _label(_money(current_bid), 34, ACCENT)
+	info.add_child(bid_label)
+	timer_label = _label("00:30", 26, TEXT)
+	info.add_child(timer_label)
+	status_label = _label("Ожидание ставок", 13, MUTED)
+	info.add_child(status_label)
+	var separator := HSeparator.new()
+	info.add_child(separator)
+	info.add_child(_label("НАЧАЛЬНАЯ СТАВКА     " + _money(1000000), 12, MUTED))
+	info.add_child(_label("МИНИМАЛЬНЫЙ ШАГ      " + _money(bid_step), 12, MUTED))
+	info.add_child(_label("УЧАСТНИКИ             5 ботов", 12, MUTED))
+	var controls := HBoxContainer.new()
+	info.add_child(controls)
+	var minus := Button.new()
+	minus.text = "−"
+	minus.custom_minimum_size.x = 52
+	minus.pressed.connect(func(): _change_step(-1))
+	controls.add_child(minus)
+	var plus := Button.new()
+	plus.text = "+"
+	plus.custom_minimum_size.x = 52
+	plus.pressed.connect(func(): _change_step(1))
+	controls.add_child(plus)
+	bid_button = Button.new()
+	bid_button.text = "СДЕЛАТЬ СТАВКУ  ·  " + _money(current_bid + bid_step)
+	bid_button.custom_minimum_size.y = 54
+	bid_button.add_theme_color_override("font_color", Color.WHITE)
+	bid_button.add_theme_stylebox_override("normal", _style(ACCENT, ACCENT, 1, 7))
+	bid_button.add_theme_stylebox_override("hover", _style(Color("#d49a55"), ACCENT, 1, 7))
+	bid_button.pressed.connect(_player_bid)
+	info.add_child(bid_button)
+
+	var log_panel := _panel(main_column, Color("#151d22"))
+	log_panel.custom_minimum_size.y = 105
+	var log_box := VBoxContainer.new()
+	log_panel.add_child(log_box)
+	log_box.add_child(_label("ХОД ТОРГОВ", 11, MUTED))
+	log_label = RichTextLabel.new()
+	log_label.bbcode_enabled = true
+	log_label.fit_content = true
+	log_label.custom_minimum_size.y = 55
+	log_label.add_theme_font_size_override("normal_font_size", 13)
+	log_label.add_theme_color_override("default_color", TEXT)
+	log_box.add_child(log_label)
+	_refresh_labels()
+	_update_log()
+
+func _new_auction() -> void:
+	current_bid = 1000000
+	bid_step = 100000
+	time_left = auction_time
+	auction_active = true
+	auction_finished = false
+	active_bot = ""
+	event_log.clear()
+	event_log.append("Торги открыты. Начальная ставка — " + _money(current_bid))
+	if timer == null:
+		timer = Timer.new()
+		timer.wait_time = 1.0
+		timer.timeout.connect(_on_tick)
+		add_child(timer)
+	timer.start()
+	if main_column.get_child_count() > 0:
+		_show_auction()
+
+func _on_tick() -> void:
+	if not auction_active:
+		return
+	time_left -= 1.0
+	if randf() < 0.38:
+		_bot_turn()
+	if time_left <= 0:
+		_finish_auction()
+	_refresh_labels()
+
+func _bot_turn() -> void:
+	if not auction_active:
+		return
+	var index := randi_range(0, bot_profiles.size() - 1)
+	var bot: Dictionary = bot_profiles[index]
+	if randf() > float(bot.chance):
+		return
+	var next_bid := current_bid + bid_step
+	var estimated_limit := 1000000.0 * float(bot.factor) + float(randi_range(0, 1800000))
+	if next_bid > estimated_limit:
+		return
+	current_bid = next_bid
+	active_bot = bot_names[index]
+	event_log.append(active_bot + " повысил ставку до " + _money(current_bid))
+	_update_log()
+	_refresh_labels()
+
+func _player_bid() -> void:
+	if not auction_active:
+		return
+	var amount := current_bid + bid_step
+	if balance < amount:
+		status_label.text = "Недостаточно средств"
+		status_label.add_theme_color_override("font_color", RED)
+		return
+	current_bid = amount
+	time_left = minf(time_left + 4.0, 30.0)
+	event_log.append("Ваша ставка — " + _money(current_bid))
+	status_label.text = "Ваша ставка принята"
+	status_label.add_theme_color_override("font_color", GREEN)
+	_update_log()
+	_refresh_labels()
+
+func _change_step(direction: int) -> void:
+	bid_step = maxi(50000, bid_step + direction * 50000)
+	_refresh_labels()
+
+func _finish_auction() -> void:
+	auction_active = false
+	timer.stop()
+	if balance >= current_bid and randf() > 0.25:
+		balance -= current_bid
+		var found: Dictionary = cars[randi_range(0, cars.size() - 1)]
+		current_car = found.duplicate()
+		garage.append(current_car)
+		event_log.append("Вы выиграли контейнер за " + _money(current_bid))
+		event_log.append("НАЙДЕНО: " + str(found.make) + " " + str(found.model))
+		status_label.text = "КОНТЕЙНЕР ВАШ. ВНУТРИ АВТОМОБИЛЬ."
+		status_label.add_theme_color_override("font_color", GREEN)
+	else:
+		event_log.append("Контейнер выиграл " + (active_bot if active_bot != "" else "другой участник"))
+		status_label.text = "АУКЦИОН ЗАВЕРШЁН. ВЫ НЕ ВЫИГРАЛИ."
+		status_label.add_theme_color_override("font_color", RED)
+	_update_log()
+	_refresh_labels()
+	bid_button.text = "ОТКРЫТЬ СЛЕДУЮЩИЙ АУКЦИОН"
+	bid_button.pressed.disconnect(_player_bid)
+	bid_button.pressed.connect(_new_auction)
+
+func _refresh_labels() -> void:
+	if is_instance_valid(balance_label):
+		balance_label.text = _money(balance)
+	if is_instance_valid(bid_label):
+		bid_label.text = _money(current_bid)
+	if is_instance_valid(timer_label):
+		timer_label.text = "00:%02d" % maxi(0, int(time_left))
+	if is_instance_valid(bid_button) and auction_active:
+		bid_button.text = "СДЕЛАТЬ СТАВКУ  ·  " + _money(current_bid + bid_step)
+
+func _update_log() -> void:
+	if not is_instance_valid(log_label):
+		return
+	var lines := event_log.slice(maxi(0, event_log.size() - 4))
+	log_label.clear()
+	for line in lines:
+		log_label.append_text("› " + line + "\n")
+
+func _money(value: int) -> String:
+	var raw := str(value)
+	var result := ""
+	for i in range(raw.length()):
+		result += raw[i]
+		var remaining := raw.length() - i - 1
+		if remaining > 0 and remaining % 3 == 0:
+			result += " "
+	return result + " ₽"
+
+func _show_garage() -> void:
+	_clear_main()
+	main_column.add_child(_label("МОЙ ГАРАЖ", 22, TEXT))
+	main_column.add_child(_label("Автомобили, найденные в контейнерах", 13, MUTED))
+	if garage.is_empty():
+		main_column.add_child(_label("Гараж пока пуст. Выиграйте первый контейнер на аукционе.", 16, MUTED))
+		return
+	for car in garage:
+		var card := _panel(main_column)
+		var row := HBoxContainer.new()
+		card.add_child(row)
+		var image := TextureRect.new()
+		image.texture = CAR_ART
+		image.custom_minimum_size = Vector2(190, 90)
+		image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(image)
+		var details := VBoxContainer.new()
+		row.add_child(details)
+		details.add_child(_label(str(car.make) + " " + str(car.model), 18))
+		details.add_child(_label(str(car.rarity) + "  ·  " + str(car.condition), 12, MUTED))
+		details.add_child(_label("Оценка: " + _money(int(car.estimated_value)), 14, GREEN))
+
+func _show_catalog() -> void:
+	_clear_main()
+	main_column.add_child(_label("КАТАЛОГ АВТОМОБИЛЕЙ", 22, TEXT))
+	main_column.add_child(_label(str(cars.size()) + " моделей настоящих автомобильных марок", 13, MUTED))
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	main_column.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	for car in cars:
+		var row := HBoxContainer.new()
+		row.add_theme_stylebox_override("panel", _style(PANEL, Color("#29343b"), 1, 6))
+		list.add_child(row)
+		row.add_child(_label("%03d" % int(car.id), 12, MUTED))
+		var spacer := Control.new()
+		spacer.custom_minimum_size.x = 14
+		row.add_child(spacer)
+		row.add_child(_label(str(car.make) + "  " + str(car.model), 14, TEXT))
+		var fill := Control.new()
+		fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(fill)
+		row.add_child(_label(str(car.rarity), 12, ACCENT))
+		row.add_child(_label(_money(int(car.estimated_value)), 13, GREEN))
