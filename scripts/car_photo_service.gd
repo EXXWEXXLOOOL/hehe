@@ -109,7 +109,7 @@ func _on_image_completed(result: int, response_code: int, _headers: PackedString
 		file.close()
 	photo_ready.emit(car_id, texture, attribution, license_name)
 	_active = false
-	_process_next()
+	_schedule_next()
 
 func _load_cached(car_id: int) -> Array:
 	var image_path := _cache_dir + str(car_id) + ".png"
@@ -127,7 +127,11 @@ func _load_cached(car_id: int) -> Array:
 		return []
 	return [ImageTexture.create_from_image(image), str(credit.get("attribution", "")), str(credit.get("license", ""))]
 
+func _schedule_next() -> void:
+	if not _queue.is_empty():
+		get_tree().create_timer(1.0).timeout.connect(_process_next)
+
 func _fail(reason: String) -> void:
 	photo_failed.emit(int(_current.get("id", -1)), reason)
 	_active = false
-	_process_next()
+	_schedule_next()
