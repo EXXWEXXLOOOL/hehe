@@ -14,6 +14,8 @@ var parts := {"engine": 0, "body": 0, "suspension": 0, "electronics": 0}
 var nav_buttons: Array[Button] = []
 var catalog_photo_limit: int = 24
 var catalog_thumbnails: Array[TextureRect] = []
+var current_container_type := "МОРСКОЙ 40 FT"
+const CONTAINER_TYPES := ["МОРСКОЙ 20 FT", "МОРСКОЙ 40 FT", "HIGH CUBE 40 FT", "РЕФРИЖЕРАТОРНЫЙ", "OPEN TOP", "FLAT RACK", "TANK CONTAINER", "DOUBLE DOOR", "HARD TOP", "ПОВРЕЖДЁННЫЙ СКЛАДСКОЙ"]
 
 var cars: Array = []
 var balance: int = 25000000
@@ -123,16 +125,17 @@ func _build_interface() -> void:
 	_add_nav_button(nav, "КАТАЛОГ  ·  250+", false, _show_catalog)
 	_add_nav_button(nav, "ИСТОЧНИКИ ФОТО", false, _show_photo_credits)
 
+	var content_scroll := ScrollContainer.new()
+	content_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	content_scroll.follow_focus = true
+	root.add_child(content_scroll)
 	main_column = VBoxContainer.new()
-	main_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	main_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	main_column.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	main_column.add_theme_constant_override("separation", 18)
-	var content_frame := PanelContainer.new()
-	content_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	content_frame.add_theme_stylebox_override("panel", _style(BG, Color.TRANSPARENT, 0, 0))
-	root.add_child(content_frame)
-	content_frame.add_child(main_column)
+	content_scroll.add_child(main_column)
 
 func _add_nav_button(parent: Container, caption: String, selected: bool, action: Callable) -> void:
 	var button := Button.new()
@@ -205,7 +208,7 @@ func _show_auction() -> void:
 	image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art_col.add_child(image)
-	art_col.add_child(_label("ЛОТ №" + str(current_lot_number) + "     /     ЗАКРЫТЫЙ КОНТЕЙНЕР", 12, ACCENT))
+	art_col.add_child(_label("ЛОТ №" + str(current_lot_number) + "     /     " + current_container_type, 12, ACCENT))
 	art_col.add_child(_label("Содержимое лота неизвестно. Осмотр запрещён до закрытия торгов.", 13, MUTED))
 
 	var info_panel := _panel(row)
@@ -273,6 +276,7 @@ func _new_auction() -> void:
 	current_bid = 1000000
 	bid_step = 100000
 	current_lot_number = randi_range(1040, 9800)
+	current_container_type = CONTAINER_TYPES.pick_random()
 	time_left = auction_time
 	auction_active = true
 	player_is_leading = false
@@ -432,12 +436,9 @@ func _show_garage() -> void:
 	_clear_main()
 	main_column.add_child(_label("МОЙ ГАРАЖ", 22, TEXT))
 	main_column.add_child(_label("Ремонт, обслуживание и продажа автомобилей", 13, MUTED))
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	main_column.add_child(scroll)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
+	main_column.add_child(list)
 	if garage.is_empty():
 		list.add_child(_label("Гараж пока пуст. Выиграйте контейнер или купите автомобиль на рынке.", 16, MUTED))
 	else:
@@ -496,12 +497,9 @@ func _show_catalog() -> void:
 	main_column.add_child(_label("КАТАЛОГ АВТОМОБИЛЕЙ", 22, TEXT))
 	main_column.add_child(_label(str(cars.size()) + " моделей настоящих автомобильных марок", 13, MUTED))
 	main_column.add_child(_label("Фотографии загружаются из Wikimedia Commons по мере просмотра каталога. Автор и лицензия сохраняются локально.", 11, MUTED))
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	main_column.add_child(scroll)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
+	main_column.add_child(list)
 	catalog_thumbnails.clear()
 	for car in cars:
 		var row_panel := _panel(list)
@@ -545,12 +543,9 @@ func _show_photo_credits() -> void:
 	_clear_main()
 	main_column.add_child(_label("ИСТОЧНИКИ ИЗОБРАЖЕНИЙ", 22, TEXT))
 	main_column.add_child(_label("Авторство и лицензии фотографий, загруженных из Wikimedia Commons", 13, MUTED))
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	main_column.add_child(scroll)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
+	main_column.add_child(list)
 	var directory := DirAccess.open("user://car_photos/")
 	if directory == null:
 		list.add_child(_label("Фотографии ещё не загружались. Откройте каталог автомобилей, чтобы получить доступные изображения.", 14, MUTED))
@@ -580,11 +575,12 @@ func _show_photo_credits() -> void:
 
 func _init_market() -> void:
 	if market_stock.is_empty():
-		for i in range(8):
+		for i in range(32):
 			if cars.is_empty():
 				break
 			var car: Dictionary = cars[randi_range(0, cars.size() - 1)].duplicate(true)
 			car["seller"] = bot_names[i % bot_names.size()]
+			_add_listing_details(car, i)
 			car["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП", "Проблемы с электрикой"].pick_random()
 			car["estimated_value"] = int(float(car.get("estimated_value", 1000000)) * randf_range(0.65, 1.2))
 			market_stock.append(car)
@@ -598,9 +594,10 @@ func _init_market() -> void:
 func _update_market_prices() -> void:
 	for car in market_stock:
 		car["estimated_value"] = maxi(50000, int(float(car.get("estimated_value", 50000)) * randf_range(0.91, 1.12)))
-	while market_stock.size() < 8 and not cars.is_empty():
+	while market_stock.size() < 32 and not cars.is_empty():
 		var listing: Dictionary = cars[randi_range(0, cars.size() - 1)].duplicate(true)
 		listing["seller"] = bot_names[randi_range(0, bot_names.size() - 1)]
+		_add_listing_details(listing, randi_range(0, 1000))
 		listing["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП", "Проблемы с электрикой"].pick_random()
 		listing["estimated_value"] = int(float(listing.get("estimated_value", 1000000)) * randf_range(0.65, 1.2))
 		market_stock.append(listing)
@@ -608,35 +605,64 @@ func _update_market_prices() -> void:
 		_show_market()
 	_save_game()
 
+func _add_listing_details(car: Dictionary, seed_value: int) -> void:
+	var years := [2008, 2011, 2014, 2016, 2018, 2020, 2021, 2022, 2023, 2024]
+	var transmissions := ["МКПП", "АКПП", "Робот", "Вариатор"]
+	var fuels := ["Бензин", "Дизель", "Гибрид", "Электро"]
+	var bodies := ["Седан", "Универсал", "Хэтчбек", "Кроссовер", "Купе", "Внедорожник"]
+	var drives := ["Передний привод", "Задний привод", "Полный привод"]
+	car["year"] = years[seed_value % years.size()]
+	car["mileage"] = randi_range(12000, 245000)
+	car["transmission"] = transmissions[seed_value % transmissions.size()]
+	car["fuel"] = fuels[(seed_value / 3) % fuels.size()]
+	car["body_type"] = bodies[(seed_value / 5) % bodies.size()]
+	car["drive"] = drives[(seed_value / 7) % drives.size()]
+	car["seller_rating"] = "%.1f/5.0" % randf_range(4.2, 5.0)
+	car["vin"] = "ПРОВЕРЕН"
+	car["description"] = ["Один владелец, своевременное обслуживание. Готов к осмотру.", "Есть косметические следы эксплуатации. Юридически чистый.", "Комплектация выше средней. Возможен торг у капота.", "Проведена диагностика основных узлов. Документы в порядке."][seed_value % 4]
+
 func _show_market() -> void:
 	current_tab = "market"
 	_set_active_tab("АВТОРЫНОК")
 	_clear_main()
 	main_column.add_child(_label("АВТОРЫНОК", 22, TEXT))
 	main_column.add_child(_label("Котировки обновляются каждую минуту. Покупайте у дилеров и ищите недооценённые автомобили.", 13, MUTED))
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	main_column.add_child(scroll)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
+	main_column.add_child(list)
+	main_column.add_child(_label("АКТУАЛЬНЫЕ ОБЪЯВЛЕНИЯ  ·  " + str(market_stock.size()) + " АВТОМОБИЛЕЙ", 12, ACCENT))
 	for index in range(market_stock.size()):
 		var car: Dictionary = market_stock[index]
 		var card := _panel(list)
-		var row := HBoxContainer.new()
+		var row: BoxContainer = VBoxContainer.new() if get_viewport_rect().size.x < 700.0 else HBoxContainer.new()
+		row.add_theme_constant_override("separation", 14)
 		card.add_child(row)
+		var image := TextureRect.new()
+		image.texture = CAR_ART
+		image.custom_minimum_size = Vector2(210, 132) if get_viewport_rect().size.x >= 700.0 else Vector2(0, 150)
+		image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(image)
+		_request_car_photo(car, image)
 		var details := VBoxContainer.new()
 		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(details)
-		details.add_child(_label(str(car.get("seller", "Дилер")) + " / " + str(car.get("make", "")) + " " + str(car.get("model", "")), 15))
-		details.add_child(_label("Состояние: " + str(car.get("condition", "Хорошее")), 12, MUTED))
-		details.add_child(_label("Цена: " + _money(_market_value(car)), 14, GREEN))
-		var buy := Button.new()
+		details.add_child(_label(str(car.get("make", "")) + " " + str(car.get("model", "")), 19))
+		details.add_child(_label(str(car.get("year", 2018)) + " ГОД  ·  " + str(car.get("mileage", 85000)) + " КМ  ·  " + str(car.get("transmission", "АКПП")), 11, MUTED))
+		details.add_child(_label(str(car.get("fuel", "Бензин")) + "  ·  " + str(car.get("body_type", "Седан")) + "  ·  " + str(car.get("drive", "Передний привод")), 11, MUTED))
+		details.add_child(_label("Состояние: " + str(car.get("condition", "Хорошее")) + "  ·  VIN: " + str(car.get("vin", "ПРОВЕРЕН")), 12, MUTED))
+		details.add_child(_label("Продавец: " + str(car.get("seller", "Дилер")) + "  ·  " + str(car.get("seller_rating", "4.8/5.0")), 11, MUTED))
+		details.add_child(_label(str(car.get("description", "Автомобиль прошёл предпродажную проверку. Документы готовы к сделке.")), 11, TEXT))
+		var actions := VBoxContainer.new()
+		row.add_child(actions)
 		var price := _market_value(car)
-		buy.text = "КУПИТЬ  ·  " + _money(price)
+		actions.add_child(_label(_money(price), 20, GREEN))
+		actions.add_child(_label("ЦЕНА ПРОДАВЦА", 10, MUTED))
+		var buy := Button.new()
+		buy.text = "КУПИТЬ"
 		buy.disabled = balance < price
 		buy.pressed.connect(_buy_market_car.bind(index))
-		row.add_child(buy)
+		actions.add_child(buy)
 	if market_stock.is_empty():
 		list.add_child(_label("Все предложения разобраны. Новые дилеры появятся после обновления рынка.", 14, MUTED))
 
