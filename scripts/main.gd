@@ -605,7 +605,7 @@ func _show_catalog() -> void:
 	var search := LineEdit.new()
 	search.placeholder_text = "Поиск по марке или модели…"
 	search.text = catalog_search
-	search.text_changed.connect(func(value: String):
+	search.text_submitted.connect(func(value: String):
 		catalog_search = value
 		_show_catalog()
 	)
