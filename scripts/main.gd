@@ -218,7 +218,15 @@ func _show_auction() -> void:
 	art_col.add_child(image)
 	art_col.add_child(_label("ЛОТ №" + str(current_lot_number) + "     /     " + current_container_type, 12, ACCENT))
 	art_col.add_child(_label("КЛАСС: " + current_container_class + " · ВХОД: " + _money(container_entry_fee), 13, ACCENT))
+	art_col.add_child(_label("КЛАСС: " + current_container_class + " · ВХОД: " + _money(container_entry_fee), 13, ACCENT))
 	art_col.add_child(_label("Содержимое лота неизвестно. Осмотр запрещён до закрытия торгов.", 13, MUTED))
+	if documents_checked:
+		art_col.add_child(_label("ОТЧЁТ: " + document_hint, 12, GREEN))
+	var inspect := Button.new()
+	inspect.text = "ПРОВЕРИТЬ ДОКУМЕНТЫ · 75 000 ₽"
+	inspect.disabled = documents_checked or not auction_active or balance < 75000
+	inspect.pressed.connect(_check_container_documents)
+	art_col.add_child(inspect)
 	if documents_checked:
 		art_col.add_child(_label("ОТЧЁТ: " + document_hint, 12, GREEN))
 	var inspect := Button.new()
@@ -390,7 +398,8 @@ func _finish_auction() -> void:
 		var found: Dictionary = cars[randi_range(0, cars.size() - 1)]
 		current_car = found.duplicate(true)
 		current_car["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП", "Проблемы с электрикой"].pick_random()
-		garage.append(current_car)
+		pending_found_car = current_car.duplicate(true)
+		_show_container_reveal()
 		event_log.append("Вы выиграли контейнер за " + _money(current_bid))
 		event_log.append("НАЙДЕНО: " + str(found.make) + " " + str(found.model))
 		if is_instance_valid(status_label):
@@ -410,6 +419,61 @@ func _finish_auction() -> void:
 		if not bid_button.pressed.is_connected(_new_auction):
 			bid_button.pressed.connect(_new_auction)
 	_save_game()
+
+func _show_container_reveal() -> void:
+	var dialog := AcceptDialog.new()
+	dialog.title = "КОНТЕЙНЕР ВСКРЫТ"
+	dialog.min_size = Vector2(420, 400)
+	var box := VBoxContainer.new()
+	dialog.add_child(box)
+	var image := TextureRect.new()
+	image.texture = CAR_ART
+	image.custom_minimum_size = Vector2(300, 180)
+	image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	box.add_child(image)
+	_request_car_photo(pending_found_car, image)
+	box.add_child(_label(str(pending_found_car.get("make", "")) + " " + str(pending_found_car.get("model", "")), 20))
+	box.add_child(_label("Редкость: " + str(pending_found_car.get("rarity", "Обычный")), 13, ACCENT))
+	box.add_child(_label("Состояние: " + str(pending_found_car.get("condition", "Хорошее")), 13, MUTED))
+	var actions := HBoxContainer.new()
+	box.add_child(actions)
+	var keep := Button.new()
+	keep.text = "В ГАРАЖ"
+	keep.pressed.connect(func():
+		garage.append(pending_found_car.duplicate(true))
+		pending_found_car.clear()
+		_save_game()
+		dialog.queue_free()
+		_show_garage()
+		_refresh_labels()
+	)
+	actions.add_child(keep)
+	var sell := Button.new()
+	sell.text = "ПРОДАТЬ СРАЗУ"
+	sell.pressed.connect(func():
+		balance += _market_value(pending_found_car)
+		pending_found_car.clear()
+		_save_game()
+		dialog.queue_free()
+		_show_auction()
+		_refresh_labels()
+	)
+	actions.add_child(sell)
+	add_child(dialog)
+	dialog.popup_centered()
+
+func _check_container_documents() -> void:
+	if not auction_active or documents_checked or balance < 75000 or cars.is_empty():
+		return
+	balance -= 75000
+	documents_checked = true
+	var candidate: Dictionary = cars[randi_range(0, cars.size() - 1)]
+	document_hint = str(candidate.get("make", "Неизвестно")) + " · ориентировочно " + str(randi_range(1985, 2024)) + " г. · " + str(candidate.get("rarity", "обычный")) + " класс"
+	event_log.append("Проверка документов: " + document_hint)
+	_save_game()
+	_show_auction()
+	_refresh_labels()
 
 func _refresh_labels() -> void:
 	if is_instance_valid(balance_label):
