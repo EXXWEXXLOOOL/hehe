@@ -48,9 +48,9 @@ func _process_next() -> void:
 	if url.is_empty():
 		_fail("No photo source URL")
 		return
-	var error := _metadata_request.request(url)
-	if error != OK:
-		_fail("Metadata request could not start: " + str(error))
+	var request_error: int = _metadata_request.request(url)
+	if request_error != OK:
+		_fail("Metadata request could not start: " + str(request_error))
 
 func _on_metadata_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 	if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
@@ -74,17 +74,17 @@ func _on_metadata_completed(result: int, response_code: int, _headers: PackedStr
 	_current["photo_license"] = license_name
 	_current["photo_author"] = author
 	_current["photo_attribution"] = attribution
-	var error := _image_request.request(image_url)
-	if error != OK:
-		_fail("Image download could not start: " + str(error))
+	var request_error: int = _image_request.request(image_url)
+	if request_error != OK:
+		_fail("Image download could not start: " + str(request_error))
 
 func _on_image_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 	if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
 		_fail("Image download failed (HTTP " + str(response_code) + ")")
 		return
 	var image := Image.new()
-	var error := image.load_from_buffer(body)
-	if error != OK:
+	var image_error: int = image.load_from_buffer(body)
+	if image_error != OK:
 		_fail("Downloaded file is not a supported image")
 		return
 	var texture := ImageTexture.create_from_image(image)
