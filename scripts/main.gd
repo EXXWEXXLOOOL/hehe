@@ -331,6 +331,8 @@ func _on_tick() -> void:
 	if not auction_active:
 		return
 	time_left -= 1.0
+	if int(time_left) <= 5 and int(time_left) > 0:
+		Input.vibrate_handheld(35)
 	if randf() < 0.38:
 		_bot_turn()
 	if time_left <= 0:
@@ -367,6 +369,7 @@ func _player_bid() -> void:
 			status_label.add_theme_color_override("font_color", RED)
 		return
 	current_bid = amount
+	Input.vibrate_handheld(25)
 	player_is_leading = true
 	active_bot = "Вы"
 	time_left = minf(time_left + 4.0, 30.0)
@@ -387,6 +390,7 @@ func _change_step(direction: int) -> void:
 func _finish_auction() -> void:
 	auction_active = false
 	timer.stop()
+	Input.vibrate_handheld(90)
 	if player_is_leading and balance >= current_bid:
 		if cars.is_empty():
 			event_log.append("Каталог автомобилей пуст. Награда не выдана.")
