@@ -40,6 +40,7 @@ var bid_label: Label
 var balance_label: Label
 var log_label: RichTextLabel
 var status_label: Label
+var leader_label: Label
 var main_column: VBoxContainer
 var bid_button: Button
 var timer: Timer
@@ -219,6 +220,8 @@ func _show_auction() -> void:
 	info.add_child(timer_label)
 	status_label = _label("Ожидание ставок", 13, MUTED)
 	info.add_child(status_label)
+	leader_label = _label("Лидирует: пока нет ставок", 12, ACCENT)
+	info.add_child(leader_label)
 	var separator := HSeparator.new()
 	info.add_child(separator)
 	info.add_child(_label("НАЧАЛЬНАЯ СТАВКА     " + _money(1000000), 12, MUTED))
@@ -272,7 +275,6 @@ func _new_auction() -> void:
 	current_lot_number = randi_range(1040, 9800)
 	time_left = auction_time
 	auction_active = true
-	auction_finished = false
 	player_is_leading = false
 	active_bot = ""
 	event_log.clear()
@@ -385,8 +387,8 @@ func _refresh_labels() -> void:
 		timer_label.text = "00:%02d" % maxi(0, int(time_left))
 	if is_instance_valid(bid_button) and auction_active:
 		bid_button.text = "СДЕЛАТЬ СТАВКУ  ·  " + _money(current_bid + bid_step)
-	if auction_active and is_instance_valid(status_label):
-		status_label.text = "Лидируете вы" if player_is_leading else ("Лидирует: " + active_bot if active_bot != "" else "Ожидание ставок")
+	if auction_active and is_instance_valid(leader_label):
+		leader_label.text = "Лидируете вы" if player_is_leading else ("Лидирует: " + active_bot if active_bot != "" else "Лидирует: пока нет ставок")
 
 func _update_log() -> void:
 	if not is_instance_valid(log_label):
