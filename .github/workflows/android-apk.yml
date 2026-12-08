@@ -17,19 +17,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configure Godot Android export
+      - name: Prepare Android export dependencies
         shell: bash
         run: |
           set -euxo pipefail
-          mkdir -p "$HOME/.local/share/godot/export_templates/4.3.stable"
-          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -O /tmp/godot-templates.tpz
-          mkdir -p /tmp/godot-templates
-          unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
-          cp /tmp/godot-templates/templates/* "$HOME/.local/share/godot/export_templates/4.3.stable/"
-          echo "4.3.stable" > "$HOME/.local/share/godot/export_templates/4.3.stable/version.txt"
+          echo "HOME=$HOME"
+          test -d /root/.local/share/godot/export_templates/4.3.stable
+          test -f /root/debug.keystore
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          cp -a /root/.local/share/godot/export_templates/4.3.stable "$HOME/.local/share/godot/export_templates/"
+          cp /root/debug.keystore "$HOME/debug.keystore"
           test -x /usr/lib/jvm/java-17-openjdk-amd64/bin/java
           test -x /usr/lib/android-sdk/platform-tools/adb
-          keytool -genkeypair -v -keystore "$HOME/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Container Wars,C=US"
+          godot --version
+          ls -la "$HOME/.local/share/godot/export_templates/4.3.stable"
+          ls -l "$HOME/debug.keystore"
+
+      - name: Import project resources
+        run: godot --headless --import --path . --verbose
+
+      - name: Configure Godot Android editor settings
+        shell: bash
+        run: |
+          set -euxo pipefail
           mkdir -p "$HOME/.config/godot"
           cat > "$HOME/.config/godot/editor_settings-4.3.tres" <<EOF
           [gd_resource type="EditorSettings" format=3]
@@ -41,15 +51,16 @@ jobs:
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
           EOF
-
-      - name: Import project resources
-        run: godot --headless --editor --path . --quit
+          cat "$HOME/.config/godot/editor_settings-4.3.tres"
 
       - name: Export debug APK
+        shell: bash
         run: |
+          set -euxo pipefail
           mkdir -p build
-          godot --headless --path . --export-debug "Android" build/ContainerWars-debug.apk
+          godot --headless --path . --export-debug --verbose "Android" build/ContainerWars-debug.apk
           test -s build/ContainerWars-debug.apk
+          ls -lh build/ContainerWars-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
