@@ -86,7 +86,7 @@ func _build_interface() -> void:
 	header.custom_minimum_size.y = 82
 	header.add_theme_stylebox_override("panel", _style(PANEL, Color("#29343b"), 0, 0))
 	root.add_child(header)
-	var head_row := HBoxContainer.new()
+	var head_row: BoxContainer = VBoxContainer.new() if get_viewport_rect().size.x < 700.0 else HBoxContainer.new()
 	head_row.add_theme_constant_override("separation", 24)
 	header.add_child(head_row)
 	var brand := Label.new()
@@ -445,11 +445,11 @@ func _show_garage() -> void:
 		for index in range(garage.size()):
 			var car: Dictionary = garage[index]
 			var card := _panel(list)
-			var row := HBoxContainer.new()
+			var row: BoxContainer = VBoxContainer.new() if get_viewport_rect().size.x < 700.0 else HBoxContainer.new()
 			card.add_child(row)
 			var image := TextureRect.new()
 			image.texture = CAR_ART
-			image.custom_minimum_size = Vector2(150, 82)
+			image.custom_minimum_size = Vector2(0, 150) if get_viewport_rect().size.x < 700.0 else Vector2(150, 82)
 			image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 			image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			row.add_child(image)
@@ -503,7 +503,7 @@ func _show_catalog() -> void:
 	catalog_thumbnails.clear()
 	for car in cars:
 		var row_panel := _panel(list)
-		var row := HBoxContainer.new()
+		var row: BoxContainer = VBoxContainer.new() if get_viewport_rect().size.x < 700.0 else HBoxContainer.new()
 		row_panel.add_child(row)
 		row.add_child(_label("%03d" % int(car.id), 12, MUTED))
 		var spacer := Control.new()
