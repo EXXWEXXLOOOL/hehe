@@ -637,10 +637,10 @@ func _show_market() -> void:
 	_clear_main()
 	main_column.add_child(_label("АВТОРЫНОК", 22, TEXT))
 	main_column.add_child(_label("Котировки обновляются каждую минуту. Покупайте у дилеров и ищите недооценённые автомобили.", 13, MUTED))
+	main_column.add_child(_label("АКТУАЛЬНЫЕ ОБЪЯВЛЕНИЯ  ·  " + str(market_stock.size()) + " АВТОМОБИЛЕЙ", 12, ACCENT))
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	main_column.add_child(list)
-	main_column.add_child(_label("АКТУАЛЬНЫЕ ОБЪЯВЛЕНИЯ  ·  " + str(market_stock.size()) + " АВТОМОБИЛЕЙ", 12, ACCENT))
 	for index in range(market_stock.size()):
 		var car: Dictionary = market_stock[index]
 		var card := _panel(list)
