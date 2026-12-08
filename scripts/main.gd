@@ -13,6 +13,7 @@ var market_tick: Timer
 var parts := {"engine": 0, "body": 0, "suspension": 0, "electronics": 0}
 var nav_buttons: Array[Button] = []
 var catalog_photo_limit: int = 24
+var catalog_thumbnails: Array[TextureRect] = []
 
 var cars: Array = []
 var balance: int = 25000000
@@ -21,7 +22,6 @@ var bid_step: int = 100000
 var auction_time: float = 30.0
 var time_left: float = 30.0
 var auction_active := false
-var auction_finished := false
 var player_is_leading := false
 var garage: Array = []
 var current_car: Dictionary = {}
@@ -112,8 +112,9 @@ func _build_interface() -> void:
 	nav_frame.custom_minimum_size.y = 54
 	nav_frame.add_theme_stylebox_override("panel", _style(Color("#151c21"), Color.TRANSPARENT, 0, 0))
 	root.add_child(nav_frame)
-	var nav := HBoxContainer.new()
-	nav.add_theme_constant_override("separation", 8)
+	var nav := HFlowContainer.new()
+	nav.add_theme_constant_override("h_separation", 8)
+	nav.add_theme_constant_override("v_separation", 6)
 	nav_frame.add_child(nav)
 	_add_nav_button(nav, "АУКЦИОН", true, _show_auction)
 	_add_nav_button(nav, "ГАРАЖ", false, _show_garage)
@@ -132,7 +133,7 @@ func _build_interface() -> void:
 	root.add_child(content_frame)
 	content_frame.add_child(main_column)
 
-func _add_nav_button(parent: HBoxContainer, caption: String, selected: bool, action: Callable) -> void:
+func _add_nav_button(parent: Container, caption: String, selected: bool, action: Callable) -> void:
 	var button := Button.new()
 	button.text = caption
 	button.custom_minimum_size = Vector2(150, 42)
@@ -384,7 +385,7 @@ func _refresh_labels() -> void:
 		timer_label.text = "00:%02d" % maxi(0, int(time_left))
 	if is_instance_valid(bid_button) and auction_active:
 		bid_button.text = "СДЕЛАТЬ СТАВКУ  ·  " + _money(current_bid + bid_step)
-	if is_instance_valid(status_label):
+	if auction_active and is_instance_valid(status_label):
 		status_label.text = "Лидируете вы" if player_is_leading else ("Лидирует: " + active_bot if active_bot != "" else "Ожидание ставок")
 
 func _update_log() -> void:
@@ -490,6 +491,7 @@ func _show_catalog() -> void:
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
+	catalog_thumbnails.clear()
 	for car in cars:
 		var row_panel := _panel(list)
 		var row := HBoxContainer.new()
@@ -504,6 +506,7 @@ func _show_catalog() -> void:
 		thumb.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 		thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		row.add_child(thumb)
+		catalog_thumbnails.append(thumb)
 		if int(car.id) <= catalog_photo_limit:
 			_request_car_photo(car, thumb)
 		row.add_child(_label(str(car.make) + "  " + str(car.model), 14, TEXT))
@@ -518,10 +521,14 @@ func _show_catalog() -> void:
 	main_column.add_child(more_photos)
 
 func _load_more_catalog_photos() -> void:
+	var old_limit := catalog_photo_limit
 	catalog_photo_limit = mini(catalog_photo_limit + 24, cars.size())
-	_show_catalog()
+	for index in range(old_limit, catalog_photo_limit):
+		if index < cars.size() and index < catalog_thumbnails.size():
+			_request_car_photo(cars[index], catalog_thumbnails[index])
 
 func _show_photo_credits() -> void:
+	current_tab = "credits"
 	_set_active_tab("ИСТОЧНИКИ ФОТО")
 	_clear_main()
 	main_column.add_child(_label("ИСТОЧНИКИ ИЗОБРАЖЕНИЙ", 22, TEXT))
@@ -566,7 +573,7 @@ func _init_market() -> void:
 				break
 			var car: Dictionary = cars[randi_range(0, cars.size() - 1)].duplicate(true)
 			car["seller"] = bot_names[i % bot_names.size()]
-			car["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП"][randi_range(0, 3)]
+			car["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП", "Проблемы с электрикой"][randi_range(0, 3)]
 			car["estimated_value"] = int(float(car.get("estimated_value", 1000000)) * randf_range(0.65, 1.2))
 			market_stock.append(car)
 	if market_tick == null:
@@ -673,12 +680,11 @@ func _repair_car(index: int) -> void:
 	var condition := str(car.get("condition", "Хорошее"))
 	if condition == "Отличное":
 		return
-	var part := "body" if condition == "После ДТП" else ("engine" if condition == "Требует ремонта" else "suspension")
+	var part := "body" if condition == "После ДТП" else ("engine" if condition == "Требует ремонта" else ("electronics" if condition == "Проблемы с электрикой" else "suspension"))
 	if int(parts.get(part, 0)) <= 0:
 		return
 	parts[part] = int(parts[part]) - 1
 	car["condition"] = "Хорошее" if condition != "Хорошее" else "Отличное"
-	car["estimated_value"] = int(float(car.get("estimated_value", 50000)) * 1.18)
 	garage[index] = car
 	_save_game()
 	_show_garage()
