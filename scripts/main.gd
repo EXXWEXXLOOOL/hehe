@@ -217,7 +217,15 @@ func _show_auction() -> void:
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art_col.add_child(image)
 	art_col.add_child(_label("ЛОТ №" + str(current_lot_number) + "     /     " + current_container_type, 12, ACCENT))
+	art_col.add_child(_label("КЛАСС: " + current_container_class + " · ВХОД: " + _money(container_entry_fee), 13, ACCENT))
 	art_col.add_child(_label("Содержимое лота неизвестно. Осмотр запрещён до закрытия торгов.", 13, MUTED))
+	if documents_checked:
+		art_col.add_child(_label("ОТЧЁТ: " + document_hint, 12, GREEN))
+	var inspect := Button.new()
+	inspect.text = "ПРОВЕРИТЬ ДОКУМЕНТЫ · 75 000 ₽"
+	inspect.disabled = documents_checked or not auction_active or balance < 75000
+	inspect.pressed.connect(_check_container_documents)
+	art_col.add_child(inspect)
 
 	var info_panel := _panel(row)
 	info_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -324,7 +332,9 @@ func _bot_turn() -> void:
 	if randf() > float(bot.chance):
 		return
 	var next_bid := current_bid + bid_step
-	var estimated_limit := 1000000.0 * float(bot.factor) + float(randi_range(0, 1800000))
+	var class_factor := 1.0 if current_container_class == "Обычный" else (1.7 if current_container_class == "Премиум" else 2.6)
+	var hidden_value := float(cars[randi_range(0, cars.size() - 1)].get("estimated_value", 1000000)) if not cars.is_empty() else 1000000.0
+	var estimated_limit := maxf(float(container_entry_fee) * float(bot.factor) * class_factor, hidden_value * float(bot.factor) * randf_range(0.82, 1.18))
 	if next_bid > estimated_limit:
 		return
 	current_bid = next_bid
@@ -373,12 +383,13 @@ func _finish_auction() -> void:
 			return
 		balance -= current_bid
 		var found: Dictionary = cars[randi_range(0, cars.size() - 1)]
-		current_car = found.duplicate()
+		current_car = found.duplicate(true)
+		current_car["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП", "Проблемы с электрикой"].pick_random()
 		garage.append(current_car)
 		event_log.append("Вы выиграли контейнер за " + _money(current_bid))
 		event_log.append("НАЙДЕНО: " + str(found.make) + " " + str(found.model))
 		if is_instance_valid(status_label):
-			status_label.text = "КОНТЕЙНЕР ВАШ. ВНУТРИ АВТОМОБИЛЬ."
+			status_label.text = "КОНТЕЙНЕР ВАШ. АВТОМОБИЛЬ ДОБАВЛЕН В ГАРАЖ."
 			status_label.add_theme_color_override("font_color", GREEN)
 	else:
 		event_log.append("Контейнер выиграл " + (active_bot if active_bot != "" else "другой участник"))
