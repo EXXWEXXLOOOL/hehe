@@ -683,11 +683,16 @@ func _repair_car(index: int) -> void:
 	var part := "body" if condition == "После ДТП" else ("engine" if condition == "Требует ремонта" else ("electronics" if condition == "Проблемы с электрикой" else "suspension"))
 	if int(parts.get(part, 0)) <= 0:
 		return
+	var repair_cost := clampi(int(float(car.get("estimated_value", 50000)) * 0.06), 80000, 2000000)
+	if balance < repair_cost:
+		return
+	balance -= repair_cost
 	parts[part] = int(parts[part]) - 1
 	car["condition"] = "Хорошее" if condition != "Хорошее" else "Отличное"
 	garage[index] = car
 	_save_game()
 	_show_garage()
+	_refresh_labels()
 
 func _save_game() -> void:
 	var file := FileAccess.open("user://save.json", FileAccess.WRITE)
