@@ -584,6 +584,16 @@ func _init_market() -> void:
 			car["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП", "Проблемы с электрикой"].pick_random()
 			car["estimated_value"] = int(float(car.get("estimated_value", 1000000)) * randf_range(0.65, 1.2))
 			market_stock.append(car)
+	for index in range(market_stock.size()):
+		if not market_stock[index].has("year"):
+			_add_listing_details(market_stock[index], index)
+	while market_stock.size() < 32 and not cars.is_empty():
+		var extra: Dictionary = cars[randi_range(0, cars.size() - 1)].duplicate(true)
+		extra["seller"] = bot_names[randi_range(0, bot_names.size() - 1)]
+		_add_listing_details(extra, randi_range(0, 1000))
+		extra["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП", "Проблемы с электрикой"].pick_random()
+		extra["estimated_value"] = int(float(extra.get("estimated_value", 1000000)) * randf_range(0.65, 1.2))
+		market_stock.append(extra)
 	if market_tick == null:
 		market_tick = Timer.new()
 		market_tick.wait_time = 60.0
