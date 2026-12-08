@@ -272,6 +272,11 @@ func _show_auction() -> void:
 		bid_button.text = "ОТКРЫТЬ СЛЕДУЮЩИЙ АУКЦИОН"
 		bid_button.pressed.connect(_new_auction)
 	info.add_child(bid_button)
+	if balance < 1000000 and garage.is_empty():
+		var grant := Button.new()
+		grant.text = "ПОЛУЧИТЬ ГРАНТ · 1 500 000 ₽"
+		grant.pressed.connect(_claim_bankruptcy_grant)
+		info.add_child(grant)
 
 	var log_panel := _panel(main_column, Color("#151d22"))
 	log_panel.custom_minimum_size.y = 118
@@ -500,7 +505,7 @@ func _show_garage() -> void:
 			actions.add_child(repair)
 			var sell := Button.new()
 			sell.text = "ПРОДАТЬ"
-			sell.pressed.connect(_sell_car.bind(index))
+			sell.pressed.connect(_confirm_sell_car.bind(index))
 			actions.add_child(sell)
 	var stock := _panel(list, PANEL_ALT)
 	var stock_box := VBoxContainer.new()
@@ -514,18 +519,45 @@ func _show_garage() -> void:
 	buy_parts.pressed.connect(_buy_parts)
 	stock_box.add_child(buy_parts)
 
+func _catalog_matches(car: Dictionary) -> bool:
+	var name := (str(car.get("make", "")) + " " + str(car.get("model", ""))).to_lower()
+	if not catalog_search.strip_edges().is_empty() and not name.contains(catalog_search.strip_edges().to_lower()):
+		return false
+	if catalog_rarity != "Все" and str(car.get("rarity", "")) != catalog_rarity:
+		return false
+	return true
+
 func _show_catalog() -> void:
 	current_tab = "catalog"
 	_set_active_tab("КАТАЛОГ  ·  250+")
 	_clear_main()
 	main_column.add_child(_label("КАТАЛОГ АВТОМОБИЛЕЙ", 22, TEXT))
 	main_column.add_child(_label(str(cars.size()) + " моделей настоящих автомобильных марок", 13, MUTED))
-	main_column.add_child(_label("Фотографии загружаются из Wikimedia Commons по мере просмотра каталога. Автор и лицензия сохраняются локально.", 11, MUTED))
+	main_column.add_child(_label("Фотографии загружаются по мере просмотра. Отметки показывают модели, найденные в гараже.", 11, MUTED))
+	var search := LineEdit.new()
+	search.placeholder_text = "Поиск по марке или модели…"
+	search.text = catalog_search
+	search.text_changed.connect(func(value: String):
+		catalog_search = value
+		_show_catalog()
+	)
+	main_column.add_child(search)
+	var filter := OptionButton.new()
+	for item in ["Все", "Обычный", "Необычный", "Редкий", "Легендарный"]:
+		filter.add_item(item)
+	filter.select(["Все", "Обычный", "Необычный", "Редкий", "Легендарный"].find(catalog_rarity))
+	filter.item_selected.connect(func(index: int):
+		catalog_rarity = filter.get_item_text(index)
+		_show_catalog()
+	)
+	main_column.add_child(filter)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	main_column.add_child(list)
 	catalog_thumbnails.clear()
 	for car in cars:
+		if not _catalog_matches(car):
+			continue
 		var row_panel := _panel(list)
 		var row: BoxContainer = VBoxContainer.new() if get_viewport_rect().size.x < 700.0 else HBoxContainer.new()
 		row_panel.add_child(row)
@@ -542,7 +574,16 @@ func _show_catalog() -> void:
 		catalog_thumbnails.append(thumb)
 		if int(car.id) <= catalog_photo_limit:
 			_request_car_photo(car, thumb)
-		row.add_child(_label(str(car.make) + "  " + str(car.model), 14, TEXT))
+		var model_name := _label(str(car.make) + "  " + str(car.model), 14, TEXT)
+		model_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		model_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(model_name)
+		var owned := false
+		for owned_car in garage:
+			if int(owned_car.get("id", -1)) == int(car.get("id", -2)):
+				owned = true
+				break
+		row.add_child(_label("ОТКРЫТО В ГАРАЖЕ" if owned else "НЕ НАЙДЕНО", 10, GREEN if owned else MUTED))
 		var fill := Control.new()
 		fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(fill)
@@ -729,6 +770,22 @@ func _buy_market_car(index: int) -> void:
 	_show_market()
 	_refresh_labels()
 
+func _confirm_sell_car(index: int) -> void:
+	if index < 0 or index >= garage.size():
+		return
+	var car: Dictionary = garage[index]
+	if _market_value(car) >= 1500000 or str(car.get("rarity", "")) in ["Редкий", "Легендарный"]:
+		var dialog := ConfirmationDialog.new()
+		dialog.title = "ПОДТВЕРЖДЕНИЕ ПРОДАЖИ"
+		dialog.dialog_text = "Продать " + str(car.get("make", "")) + " " + str(car.get("model", "")) + " за " + _money(_market_value(car)) + "?"
+		dialog.get_ok_button().text = "ПРОДАТЬ"
+		dialog.get_cancel_button().text = "ОСТАВИТЬ"
+		dialog.confirmed.connect(_sell_car.bind(index))
+		add_child(dialog)
+		dialog.popup_centered()
+	else:
+		_sell_car(index)
+
 func _sell_car(index: int) -> void:
 	if index < 0 or index >= garage.size():
 		return
@@ -737,6 +794,15 @@ func _sell_car(index: int) -> void:
 	garage.remove_at(index)
 	_save_game()
 	_show_garage()
+	_refresh_labels()
+
+func _claim_bankruptcy_grant() -> void:
+	if balance >= 1000000 or not garage.is_empty():
+		return
+	balance += 1500000
+	event_log.append("Получен антикризисный грант 1 500 000 ₽.")
+	_save_game()
+	_show_auction()
 	_refresh_labels()
 
 func _buy_parts() -> void:
