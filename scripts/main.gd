@@ -15,6 +15,11 @@ var nav_buttons: Array[Button] = []
 var catalog_photo_limit: int = 24
 var catalog_thumbnails: Array[TextureRect] = []
 var current_container_type := "МОРСКОЙ 40 FT"
+var current_container_class := "Обычный"
+var container_entry_fee := 1000000
+var documents_checked := false
+var document_hint := ""
+const CONTAINER_CLASSES := [{"name":"Обычный","fee":1000000},{"name":"Премиум","fee":2200000},{"name":"Коллекционный","fee":4500000}]
 const CONTAINER_TYPES := ["МОРСКОЙ 20 FT", "МОРСКОЙ 40 FT", "HIGH CUBE 40 FT", "РЕФРИЖЕРАТОРНЫЙ", "OPEN TOP", "FLAT RACK", "TANK CONTAINER", "DOUBLE DOOR", "HARD TOP", "ПОВРЕЖДЁННЫЙ СКЛАДСКОЙ"]
 
 var cars: Array = []
@@ -78,6 +83,8 @@ func _build_interface() -> void:
 	nav_buttons.clear()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var root := VBoxContainer.new()
+	get_viewport().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	get_viewport().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	root.add_theme_constant_override("separation", 0)
 	add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -140,7 +147,8 @@ func _build_interface() -> void:
 func _add_nav_button(parent: Container, caption: String, selected: bool, action: Callable) -> void:
 	var button := Button.new()
 	button.text = caption
-	button.custom_minimum_size = Vector2(150, 42)
+	button.custom_minimum_size = Vector2(0, 42)
+	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	button.add_theme_font_size_override("font_size", 12)
 	button.add_theme_color_override("font_color", ACCENT if selected else MUTED)
 	button.add_theme_stylebox_override("normal", _style(PANEL_ALT if selected else Color.TRANSPARENT, Color.TRANSPARENT, 0, 6))
@@ -273,16 +281,21 @@ func _show_auction() -> void:
 	_update_log()
 
 func _new_auction() -> void:
-	current_bid = 1000000
+	var chosen: Dictionary = CONTAINER_CLASSES.pick_random()
+	current_container_class = str(chosen.name)
+	container_entry_fee = int(chosen.fee)
+	current_bid = container_entry_fee
 	bid_step = 100000
 	current_lot_number = randi_range(1040, 9800)
 	current_container_type = CONTAINER_TYPES.pick_random()
+	documents_checked = false
+	document_hint = ""
 	time_left = auction_time
 	auction_active = true
 	player_is_leading = false
 	active_bot = ""
 	event_log.clear()
-	event_log.append("Торги открыты. Начальная ставка — " + _money(current_bid))
+	event_log.append("Торги открыты: " + current_container_class + ". Начальная ставка — " + _money(current_bid))
 	if timer == null:
 		timer = Timer.new()
 		timer.wait_time = 1.0
