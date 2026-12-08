@@ -462,7 +462,15 @@ func _show_garage() -> void:
 			var actions := VBoxContainer.new()
 			row.add_child(actions)
 			var repair := Button.new()
-			repair.text = "ВОССТАНОВИТЬ"
+			var condition := str(car.get("condition", "Хорошее"))
+			var part := _repair_part(condition)
+			var repair_cost := _repair_cost(car)
+			repair.text = "ВОССТАНОВИТЬ  ·  " + _money(repair_cost)
+			repair.disabled = condition == "Отличное" or int(parts.get(part, 0)) <= 0 or balance < repair_cost
+			if condition == "Отличное":
+				repair.text = "УЖЕ В ОТЛИЧНОМ СОСТОЯНИИ"
+			elif int(parts.get(part, 0)) <= 0:
+				repair.text = "НЕТ ЗАПЧАСТИ: " + part.to_upper()
 			repair.pressed.connect(_repair_car.bind(index))
 			actions.add_child(repair)
 			var sell := Button.new()
@@ -477,6 +485,7 @@ func _show_garage() -> void:
 		stock_box.add_child(_label(str(key).to_upper() + ": " + str(parts[key]), 12, MUTED))
 	var buy_parts := Button.new()
 	buy_parts.text = "ЗАКУПИТЬ КОМПЛЕКТ ЗАПЧАСТЕЙ — 120 000 ₽"
+	buy_parts.disabled = balance < 120000
 	buy_parts.pressed.connect(_buy_parts)
 	stock_box.add_child(buy_parts)
 
@@ -575,7 +584,7 @@ func _init_market() -> void:
 				break
 			var car: Dictionary = cars[randi_range(0, cars.size() - 1)].duplicate(true)
 			car["seller"] = bot_names[i % bot_names.size()]
-			car["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП", "Проблемы с электрикой"][randi_range(0, 3)]
+			car["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП", "Проблемы с электрикой"].pick_random()
 			car["estimated_value"] = int(float(car.get("estimated_value", 1000000)) * randf_range(0.65, 1.2))
 			market_stock.append(car)
 	if market_tick == null:
@@ -591,7 +600,7 @@ func _update_market_prices() -> void:
 	while market_stock.size() < 8 and not cars.is_empty():
 		var listing: Dictionary = cars[randi_range(0, cars.size() - 1)].duplicate(true)
 		listing["seller"] = bot_names[randi_range(0, bot_names.size() - 1)]
-		listing["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП"][randi_range(0, 3)]
+		listing["condition"] = ["Отличное", "Хорошее", "Требует ремонта", "После ДТП", "Проблемы с электрикой"].pick_random()
 		listing["estimated_value"] = int(float(listing.get("estimated_value", 1000000)) * randf_range(0.65, 1.2))
 		market_stock.append(listing)
 	if current_tab == "market":
@@ -622,7 +631,9 @@ func _show_market() -> void:
 		details.add_child(_label("Состояние: " + str(car.get("condition", "Хорошее")), 12, MUTED))
 		details.add_child(_label("Цена: " + _money(_market_value(car)), 14, GREEN))
 		var buy := Button.new()
-		buy.text = "КУПИТЬ"
+		var price := _market_value(car)
+		buy.text = "КУПИТЬ  ·  " + _money(price)
+		buy.disabled = balance < price
 		buy.pressed.connect(_buy_market_car.bind(index))
 		row.add_child(buy)
 	if market_stock.is_empty():
@@ -637,6 +648,8 @@ func _market_value(car: Dictionary) -> int:
 		value = int(value * 0.68)
 	elif condition == "Хорошее":
 		value = int(value * 0.88)
+	elif condition == "Проблемы с электрикой":
+		value = int(value * 0.72)
 	return maxi(0, value)
 
 func _buy_market_car(index: int) -> void:
@@ -675,6 +688,18 @@ func _buy_parts() -> void:
 	_show_garage()
 	_refresh_labels()
 
+func _repair_part(condition: String) -> String:
+	if condition == "После ДТП":
+		return "body"
+	if condition == "Требует ремонта":
+		return "engine"
+	if condition == "Проблемы с электрикой":
+		return "electronics"
+	return "suspension"
+
+func _repair_cost(car: Dictionary) -> int:
+	return clampi(int(float(car.get("estimated_value", 50000)) * 0.06), 80000, 2000000)
+
 func _repair_car(index: int) -> void:
 	if index < 0 or index >= garage.size():
 		return
@@ -682,10 +707,10 @@ func _repair_car(index: int) -> void:
 	var condition := str(car.get("condition", "Хорошее"))
 	if condition == "Отличное":
 		return
-	var part := "body" if condition == "После ДТП" else ("engine" if condition == "Требует ремонта" else ("electronics" if condition == "Проблемы с электрикой" else "suspension"))
+	var part := _repair_part(condition)
 	if int(parts.get(part, 0)) <= 0:
 		return
-	var repair_cost := clampi(int(float(car.get("estimated_value", 50000)) * 0.06), 80000, 2000000)
+	var repair_cost := _repair_cost(car)
 	if balance < repair_cost:
 		return
 	balance -= repair_cost
