@@ -218,7 +218,7 @@ func _show_auction() -> void:
 	info.add_child(bid_label)
 	timer_label = _label("00:30", 30, TEXT)
 	info.add_child(timer_label)
-	status_label = _label("Ожидание ставок", 13, MUTED)
+	status_label = _label("Ожидание ставок" if auction_active else "Торги завершены", 13, MUTED)
 	info.add_child(status_label)
 	leader_label = _label("Лидирует: пока нет ставок", 12, ACCENT)
 	info.add_child(leader_label)
@@ -528,6 +528,7 @@ func _show_catalog() -> void:
 		row.add_child(_label(_money(int(car.estimated_value)), 13, GREEN))
 	var more_photos := Button.new()
 	more_photos.text = "ЗАГРУЗИТЬ ЕЩЁ ФОТОГРАФИИ"
+	more_photos.disabled = catalog_photo_limit >= cars.size()
 	more_photos.pressed.connect(_load_more_catalog_photos)
 	main_column.add_child(more_photos)
 
